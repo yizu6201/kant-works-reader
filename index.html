@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kant Works Reader (J) · Kant, Akademie-Ausgabe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap');
+:root{--bg:#f5efe0;--panel:#faf6ec;--card:#fbf8f1;--ink:#1a1208;--mute:#7a6a52;--line:#d9ccb0;--line2:#e8dec9;--acc:#5c3d1e;--acc2:#8b5e3c;--hit:#f1d98c;--hit2:#e6b84a;--chip:#efe6d2;--ok:#3d5a2a;--warn:#8a2b1a;--serif:'EB Garamond',Georgia,serif;--sans:'EB Garamond',Georgia,serif;--cz:'Cinzel',serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16.5px/1.45 var(--serif)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font:600 1.12rem/1 var(--cz);letter-spacing:.04em;color:var(--acc);margin:0;white-space:nowrap}
+header h1 small{font:.7rem var(--cz);letter-spacing:.12em;color:var(--mute);margin-left:8px}
+#qform{flex:1;display:flex;gap:6px;min-width:280px}
+#q{flex:1;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:17px}
+#q:focus{outline:2px solid var(--acc2);outline-offset:-1px}
+.btn{font-size:.92rem;border:1px solid var(--line);background:transparent;color:var(--acc);border-radius:999px;padding:.18rem .85rem;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--acc2);background:var(--card)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.sm{padding:.05rem .65rem;font-size:.85rem}
+.btn[aria-pressed=true]{background:var(--chip);border-color:var(--acc2)}
+nav.tabs{display:flex;gap:16px}
+nav.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:.3rem 0;cursor:pointer;color:var(--mute);font-size:1rem}nav.tabs button:hover{color:var(--acc)}
+nav.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+main{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.05fr);height:calc(100% - 55px)}
+main.noreader{grid-template-columns:250px minmax(0,1fr) 0}
+main.parread{grid-template-columns:minmax(0,1fr)}main.parread #side,main.parread #mid{display:none}main.parread #reader{display:block;position:static;width:auto;box-shadow:none}
+.rpar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}.rpar .rbody{padding-right:14px;border-right:1px solid var(--line)}.rpar .en{margin:14px 20px 60px 14px}.rpar .rcol{font:600 .72rem var(--sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 22px 0}
+#side,#mid,#reader{overflow:auto;min-height:0}
+#side{border-right:1px solid var(--line);padding:12px 14px;font-size:15px;background:var(--panel)}
+#mid{padding:12px 16px}
+#reader{border-left:1px solid var(--line);background:var(--panel);padding:0}
+.view{display:none}.view.on{display:block}
+h2{font:600 1.05rem var(--cz);letter-spacing:.04em;color:var(--acc);margin:4px 0 8px}
+h3{font:400 .72rem var(--cz);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.muted{color:var(--mute)}.small{font-size:13px}.tiny{font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:var(--chip);border:1px solid transparent;border-radius:999px;padding:0 10px;font-size:.92rem;cursor:pointer;user-select:none}
+.chip.off{background:none;border-color:var(--line);color:var(--mute);text-decoration:line-through}
+.chip.on{border-color:var(--acc2)}.chip.off[data-rel="1"]{text-decoration:none;border-style:dashed;color:var(--acc2)}
+.chip b{font-weight:600}
+label.opt{display:flex;gap:6px;align-items:center;margin:4px 0}
+.wlist{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 6px}
+.wlist .vh{font-weight:600;margin-top:4px;cursor:pointer}
+.wlist label{display:flex;gap:5px;align-items:flex-start;font-size:14px;line-height:1.25;margin:2px 0 2px 8px;cursor:pointer}
+.sum{margin:2px 0 10px;color:var(--mute)}
+.sum b{color:var(--ink)}
+.dist{display:grid;grid-template-columns:minmax(120px,210px) 1fr 52px;gap:2px 8px;align-items:center;font-size:13px;margin-bottom:10px}
+.dist .bar{height:10px;background:var(--acc2);border-radius:3px;opacity:.85}
+.dist .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.dist .nm:hover{color:var(--acc)}
+.dist .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.hit{padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:6px}
+.hit:hover{background:var(--card)}
+.hit.cur{background:var(--card);outline:1px solid var(--acc2)}
+.hit .c{font-size:.86rem;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hit .c b{color:var(--acc);font-weight:600}
+.hit .k{font-size:1.02rem;margin-top:1px}
+mark{background:var(--hit);padding:0 1px;border-radius:2px}
+mark.cur{background:var(--hit2);outline:1px solid var(--acc2)}
+.groupH{font:600 .82rem var(--cz);letter-spacing:.05em;margin:14px 0 2px;color:var(--acc);display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.card .la{font:600 1.1rem var(--serif)}
+.card .row{margin:2px 0;font-size:.98rem}
+.kt .hd{font:600 1.12rem var(--serif)}
+.kt .hd i{font-weight:400}
+.ktrow{border-bottom:1px solid var(--line);padding:5px 2px}
+.ktrow>summary{cursor:pointer;list-style:none;font-size:1rem}
+.ktrow>summary::-webkit-details-marker{display:none}
+.ktrow[open]>summary{margin-bottom:6px}
+.ktrow .card{margin:4px 0 8px 14px}
+.letters{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}
+.letters span{cursor:pointer;padding:0 6px;border-radius:4px;background:var(--chip);font:.85rem var(--cz)}
+.letters span.on{background:var(--acc);color:#fff}
+.ctxbar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctxbar input{border:1px solid var(--line);border-radius:6px;padding:3px 8px;width:min(260px,100%)}
+mark.cx{background:#d9e8f5}
+.kwic{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed}
+.kwic td{padding:3px 4px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;cursor:pointer}
+.kwic td.l{text-align:right;direction:rtl}
+.kwic td.l span{direction:ltr;unicode-bidi:bidi-override}
+.kwic td.k{text-align:center;font-weight:600;padding:3px 6px;text-overflow:ellipsis}
+.kwic td.r{text-overflow:ellipsis}
+.kwic td.ref{width:160px;color:var(--acc);font-size:.8rem}
+.kwic tr.cur td{background:var(--hit)}
+.card .row .l{display:inline-block;min-width:66px;color:var(--mute);font:.62rem var(--cz);letter-spacing:.1em;text-transform:uppercase}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc2);border-radius:6px;padding:7px 11px;font-size:.95rem;margin:0 0 10px}
+.warnbox{background:#fdecea;border:1px solid #f3c3bb;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.empty{color:var(--mute);padding:20px 4px}
+/* reader */
+.rhead{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:9px 14px;z-index:2}
+.rhead .t{font:600 1rem var(--cz);letter-spacing:.04em;color:var(--acc)}
+.rhead .tools{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.rbody{padding:14px 22px 60px;font:18px/1.6 var(--serif);white-space:pre-wrap;word-wrap:break-word}
+.ocrfx{border-bottom:1px dotted var(--acc);cursor:help}
+.rbody .pgsep{display:block;font:12px var(--sans);color:var(--mute);border-top:1px dashed var(--line);margin:18px 0 8px;padding-top:4px;white-space:normal}
+.en{font:17px/1.55 var(--serif);background:#f3f1e6;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 20px;white-space:pre-wrap}
+.en.pub{background:#eef2f6}
+.en .lab{font:.62rem var(--cz);letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:4px;white-space:normal}
+.rempty{padding:30px;color:var(--mute);font-size:15px}
+#pop{position:fixed;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(60,40,10,.18);padding:10px 12px;max-width:380px;font-size:14px;display:none}
+#pop .w{font:600 1.15rem var(--serif)}
+#pop .g{margin:3px 0 6px}
+#pop .acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+#seltool{position:fixed;z-index:29;display:none;background:var(--ink);color:#fff;border-radius:8px;padding:4px;gap:3px}
+#seltool button{background:none;border:0;color:#fff;padding:4px 8px;border-radius:5px;cursor:pointer;font-size:13px}
+#seltool button:hover{background:#4a3f30}
+table.t{border-collapse:collapse;width:100%;font-size:.98rem}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table.t th{font:.62rem var(--cz);letter-spacing:.1em;color:var(--mute);text-transform:uppercase;position:sticky;top:0;background:var(--bg)}
+table.t tr:hover td{background:var(--card)}
+.nb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:9px}
+.nb .q{font-family:var(--serif);margin:4px 0}
+.nb textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;padding:5px;font-size:14px}
+.nb input{border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:13px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:7px 14px;border-radius:8px;font-size:14px;display:none;z-index:40}
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:50;font:1rem var(--cz);letter-spacing:.06em;color:var(--acc)}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.8rem;background:var(--card)}
+code{background:var(--chip);padding:0 4px;border-radius:4px;font-size:13.5px}
+.help p,.help li{max-width:760px}
+svg text{font:12px var(--serif);fill:var(--mute)}
+.togg{display:none}
+@media (max-width:1100px){main{grid-template-columns:220px 1fr}main #reader{position:fixed;inset:55px 0 0 auto;width:min(640px,100%);box-shadow:-8px 0 30px rgba(0,0,0,.15);display:none;z-index:8}main.reading #reader{display:block}.togg{display:inline-block}}
+@media (max-width:760px){main{grid-template-columns:1fr}#side{display:none}#side.show{display:block;position:fixed;inset:55px 0 0 0;z-index:9}}
+.conn { margin: 18px 0 30px; padding-top: 10px; border-top: 1px solid var(--line); }
+.conn .lab, .csec .lab { font-size: 11px; letter-spacing: .08em; color: var(--mut, #777); }
+.csec { margin: 10px 0; }
+.cn { padding: 5px 7px; margin: 3px 0; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+.cn:hover { border-color: var(--line); background: rgba(0,0,0,.02); }
+.ctag { font-size: 11px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--mut, #777); }
+.cmpgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+.cmpcol { border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-width: 0; }
+.cmph { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div id="loading"><div>Loading Kant’s works…</div><div class="muted small" id="loadmsg"></div></div>
+<header>
+  <h1>Kant Works Reader (J) <small>KANT · AKADEMIE-AUSGABE <span id="vlabel"></span></small></h1>
+  <form id="qform" autocomplete="off">
+    <input id="q" type="search" spellcheck="false" placeholder="German, Latin or English — e.g.  Urtheil*  ·  impossible  ·  &quot;Ding an sich&quot;  ·  AA 5:30">
+    <button class="btn pri" type="submit">Search</button>
+  </form>
+  <nav class="tabs" id="tabs">
+    <button data-tab="search" class="on">Search</button>
+    <button data-tab="compare" title="Kant beside Baumgarten, Meier, Wolff and Leibniz">Compare</button>
+    <button data-tab="works">Works</button>
+    <button data-tab="terms">Terms</button>
+    <button data-tab="trends">Over time</button>
+    <button data-tab="notes">Notebook <span id="nbn" class="muted"></span></button>
+    <button data-tab="help">Help</button>
+  </nav>
+  <button class="btn sm togg" id="sidebtn">Filters</button>
+</header>
+<main id="main" class="noreader">
+  <aside id="side">
+    <h3 style="margin-top:0">Search in</h3>
+    <div class="chips" id="vols"></div>
+    <div style="margin-top:6px" class="small"><span class="lnk" id="wopen" style="cursor:pointer;color:var(--acc)">Choose works ▾</span> <span id="wsel" class="muted"></span></div>
+    <div class="wlist" id="wlist" hidden></div>
+    <h3>Years</h3>
+    <div class="small"><input id="y0" type="number" min="1747" max="1803" value="1747" style="width:66px"> – <input id="y1" type="number" min="1747" max="1803" value="1803" style="width:66px"></div>
+    <h3>Options</h3>
+    <label class="opt" title="Treat old and new spellings alike: Urtheil = Urteil, Theil = Teil, seyn = sein, Categorie = Kategorie, ß = ss, doubled letters…"><input type="checkbox" id="loose" checked> Old spelling = new spelling</label>
+    <label class="opt"><input type="checkbox" id="english" checked> Understand English searches</label>
+    <label class="opt" title="Search the English of each page (published translations where there are any, machine translation elsewhere) instead of Kant’s German and Latin"><input type="checkbox" id="ens"> Search the English translations</label>
+    <label class="opt" title="Search the error-free texts where there are any (vols 5 and 9: DTA, Jäsche; vols 16–18, 24: the Kant Lab Logic Portal’s transcriptions) instead of the AA scan text"><input type="checkbox" id="clean"> Clean text where there is one</label>
+    <label class="opt"><input type="checkbox" id="appar"> Include editors’ notes &amp; front matter</label>
+    <label class="opt">Words apart, at most <input id="near" type="number" min="0" max="200" value="10" style="width:52px"></label>
+    <h3>Sort results</h3>
+    <select id="sort" style="width:100%"><option value="corpus">In AA order</option><option value="year">By year of the work</option><option value="work">Grouped by work</option><option value="dense">Pages with most hits first</option></select>
+    <h3>Recent</h3>
+    <div id="recent" class="small"></div>
+  </aside>
+  <section id="mid">
+    <div class="view on" id="v-search"><div id="results"><div class="empty" id="welcome"></div></div></div>
+    <div class="view" id="v-compare"></div>
+    <div class="view" id="v-works"></div>
+    <div class="view" id="v-terms"></div>
+    <div class="view" id="v-trends"></div>
+    <div class="view" id="v-notes"></div>
+    <div class="view help" id="v-help"></div>
+  </section>
+  <section id="reader"><div class="rempty">Click a result to read the page here.</div></section>
+</main>
+<div id="pop"></div>
+<div id="seltool"><button data-a="tr">Translate</button><button data-a="save">Save quote</button><button data-a="search">Search this</button><button data-a="cite">Copy citation</button></div>
+<div id="toast"></div>
+
+<script src="static.js?v=1"></script>
+<script src="data/works.js?v=202611111534"></script>
+<script src="data/volumes.js?v=202611111534"></script>
+<script src="data/scans.js?v=202611111534" onerror="void 0"></script>
+<script src="data/kritik-ab.js?v=2" onerror="void 0"></script>
+<script src="data/clean-sources.js?v=202611111534" onerror="void 0"></script>
+<script src="data/en/sources.js?v=202611111534" onerror="void 0"></script>
+<script>document.write('<script src="data/pred.js?v=' + Math.floor(Date.now() / 6e4) + '" onerror="void 0"><\/script>');</script>
+<script>/* each volume's text, then its English where there is one; ?v= so a browser never runs an old saved copy */
+for (const v of window.KC_VOLS) document.write('<script src="data/aa' + v + '.js?v=202611111534"><\/script><script src="data/en/aa' + v + '.js?v=202611111534" onerror="void 0"><\/script>');
+/* the stated connections between the predecessors' §§ and Kant's pages; the predecessors' texts themselves
+   (pred-src/build_pred.py) are loaded after the page is open: see loadPred() at the end */
+document.write('<script src="data/pred-links.js?v=' + (window.KC_PRED_V || 1) + '" onerror="void 0"><\/script>');</script>
+<script src="data/glossary.js?v=202611111534" onerror="void 0"></script>
+<script src="data/lexicon.js?v=202611111534" onerror="void 0"></script>
+<script src="data/kant-terms.js?v=202611122" onerror="void 0"></script>
+<script>
+'use strict';
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kant Works Reader (J) (Kant, AA). Everything runs in the page; the only service it asks
+   for is translation, from server.py, when the page is opened through it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCANDIR = '';
+const KVOLS = window.KC_VOLS, PRED = window.KC_PRED || [], PREDV = new Map(PRED.map(c => [c.v, c]));
+const VOLS = KVOLS.concat(PRED.map(c => c.v)), isPred = p => (p.v != null ? p.v : p) >= 100;
+const AUTHORS = [...new Set(PRED.map(c => c.author))];
+const authorOf = p => isPred(p) ? PREDV.get(p.v).author : 'Kant';
+const SCANS = window.AA_SCANS || {}, CLEAN_SRC = window.AA_CLEAN_SOURCES || {};
+const ROMAN = v => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((a, [n, r]) => { while (v >= n) { a.s += r; v -= n; } return a; }, { s: '' }).s;
+// "I–IX, XXIV": the volumes this searcher has, runs joined
+const VLABEL = KVOLS.reduce((a, v, k) => { if (k && v === KVOLS[k - 1] + 1) a[a.length - 1][1] = v; else a.push([v, v]); return a; }, []).map(([a, b]) => a === b ? ROMAN(a) : ROMAN(a) + '–' + ROMAN(b)).join(', ');
+/* the Critique's A and B pages of an AA page (data/kritik-ab.js, matched by machine from the Logic Portal's
+   A and B texts; within a page or so): "A 50–52 / B 74–76", or '' outside the Critique */
+const KRV_AB = window.KRV_AB || {};
+function abOf(p) { const x = KRV_AB[p.v] && p.pg != null && KRV_AB[p.v][p.pg]; return x ? x.filter(Boolean).join(' / ') : ''; }
+// "B 75", "A 51", "KrV A 51 / B 75": the AA page that has it (B in AA 3; A in AA 4 where it prints the A text, else AA 3)
+function pageOfAB(q) {
+  const m = q.replace(/^\s*(KrV|KdrV|Kritik der reinen Vernunft)\s*/i, '').match(/^([AB])\s*(\d{1,3})(?:\s*\/\s*([AB])\s*(\d{1,3}))?\s*$/i);
+  if (!m) return null;
+  const [ed, n] = m[3] && m[3].toUpperCase() === 'B' ? ['B', +m[4]] : [m[1].toUpperCase(), +m[2]];
+  for (const v of ed === 'A' ? [4, 3] : [3]) for (const [pg, x] of Object.entries(KRV_AB[v] || {})) {
+    const r = (x[ed === 'A' ? 0 : 1] || '').match(/^[AB] (\d+)(?:–(\d+))?$/);
+    if (r && +r[1] <= n && n <= +(r[2] || r[1])) return pageOf(v, +pg);
+  }
+  return null;
+}
+const AAPAGE = /^(?:AA|Ak\.?)?\s*(\d{1,2})\s*[:,]\s*(\d{1,4})$/i;
+const SERVED = false;   /* the online copy: no server, notes stay in the visitor's browser */
+for (const c of PRED) AA_WORKS.push({ vol: c.v, from: -1e9, to: 1e9, year: c.year, title: c.author + ', ' + c.title, short: c.short, abbr: c.abbr, en: c.en, author: c.author, pred: true });
+const WORKS = AA_WORKS, LEX = window.KANT_LEXICON || [], GLOSS = window.KANT_GLOSS || {};
+const STOP = new Set('der die das des dem den ein eine einer eines einem einen und oder aber auch als so wie wenn daß dass ist sind war waren sein seyn wird werden wurde hat haben hatte nicht nur noch schon sich er sie es ihr ihre ihm ihn wir uns man von zu zur zum in im an am auf aus bei mit nach vor für über unter durch um ohne gegen bis welche welcher welches dieser diese dieses jener jene jenes alle allen aller alles mehr sehr kann können muß müssen soll sollen da dann denn doch ja nun also hier dort et est in ad non quod qui quae cum ut sed vel aut ex de per a e ab sunt esse'.split(' '));
+
+/* ── spelling: one key for Urtheil/Urteil, Theil/Teil, seyn/sein, Categorie/Kategorie ── */
+const FOLDC = new Map();
+function fold(w) {
+  let f = FOLDC.get(w); if (f !== undefined) return f;
+  f = w.toLowerCase().replace(/ſ/g,'s').replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
+    .replace(/th/g,'t').replace(/ey/g,'ei').replace(/ay/g,'ai').replace(/ck/g,'k').replace(/c(?=[aouklrt])/g,'k').replace(/c(?=[eiy])/g,'z')
+    .replace(/y/g,'i').replace(/dt\b/g,'t').replace(/(.)\1+/g,'$1');
+  FOLDC.set(w, f); return f;
+}
+const lowerKey = w => w.toLowerCase().replace(/ſ/g, 's');
+const TOKRE = /[A-Za-zÄÖÜäöüßſÆæŒœàâçèéêëîïôûù]+/g;
+/* a word broken at the end of a line ("nicht—" / "sinnlichen", B 130) is one word to the search: the text keeps its lines,
+   the index and the highlight take the two pieces together (not "Vor- / und Nachtheil") */
+const BRK = /^[-—¬][ \t]*\n[ \t]*([a-zäöüßſàâçèéêëîïôûù]+)/, BRKNOT = new Set(['und', 'oder', 'bis', 'als', 'wie', 'zu', 'noch', 'sowie', 'and', 'or', 'to']);
+function eachTok(s, f) {
+  TOKRE.lastIndex = 0; let m;
+  while ((m = TOKRE.exec(s))) {
+    let w = m[0], e = m.index + w.length; const c = s.charCodeAt(e);
+    if (c === 45 || c === 8212 || c === 172) { const b = BRK.exec(s.slice(e, e + 80)); if (b && !BRKNOT.has(b[1])) { w += b[1]; e += b[0].length; TOKRE.lastIndex = e; } }
+    f(w, m.index, e);
+  }
+}
+
+/* ── the pages ── */
+const P = [];                 // { i, v, pg, pdf, t, c, cs, est, w }
+const VOLW = {};              // vol → words
+function workOf(v, pg) {
+  if (pg == null) return -1;
+  for (let k = 0; k < WORKS.length; k++) { const W = WORKS[k]; if (W.vol === v && pg >= W.from && pg <= W.to) return k; }
+  return -1;
+}
+const uml = t => t && t.indexOf('\u0364') >= 0 ? t.replace(/([aouAOU])\u0364/g, (m, c) => ({ a: 'ä', o: 'ö', u: 'ü', A: 'Ä', O: 'Ö', U: 'Ü' })[c]).replace(/\u0364/g, '') : t;
+/* English of each page (data/en, made by en-src/build.py): [text, source]; source 'mt' = machine translation,
+   an id = a published translation cut to the page ('~' at the end: the page break is estimated) */
+/* a predecessor read by OCR: its commonest misreadings corrected (pred-src/ocr_fix.py) as the ninth field of its
+   rows, [[start, end, word], …] in the text as the OCR has it. p.fx: [position, length, what the OCR had] in the
+   corrected text, which the reader marks; rawOf(p) gives the text back as the OCR read it */
+function fixOCR(t, fx) {
+  let o = '', at = 0; const m = [];
+  for (const [a, b, w] of fx) { if (a < at) continue; o += t.slice(at, a); m.push([o.length, w.length, t.slice(a, b)]); o += w; at = b; }
+  return [o + t.slice(at), m];
+}
+// the text from a to b, escaped, with the corrected words marked (only in the corrected text itself)
+function escFx(p, s, a, b) {
+  if (!p.fx || s !== p.t) return esc(s.slice(a, b));
+  let o = '', at = a;
+  for (const [x, n, ocr] of p.fx) {
+    if (x + n <= a || x >= b) continue; const x0 = Math.max(x, a), x1 = Math.min(x + n, b);
+    o += esc(s.slice(at, x0)) + '<span class="ocrfx" title="Corrected by machine: the OCR read “' + esc(ocr) + '”">' + esc(s.slice(x0, x1)) + '</span>'; at = x1;
+  }
+  return o + esc(s.slice(at, b));
+}
+function rawOf(p) { if (!p.fx) return p.t; let o = '', at = 0; for (const [x, n, ocr] of p.fx) { o += p.t.slice(at, x) + ocr; at = x + n; } return o + p.t.slice(at); }
+function addVol(v) {
+  const EN = (window.AAEN || {})[v] || [];
+  (AAV[v] || []).forEach((r, k) => {
+    const w = workOf(v, r[0]), p = { i: P.length, v, pg: r[0], pdf: r[1], t: uml(r[2]), c: r[3] && !(r[2] && r[2].length > 600 && r[3].length < 0.3 * r[2].length) && uml(r[3]),   /* a clean text that is only a piece of the page (a passage taken from it) is not the page */ cs: r[4], est: r[5], sf: r[6], w, lab: r[7] };
+    if (r[8] && r[8].length) { const [t, fx] = fixOCR(p.t, r[8]); p.t = t; p.fx = fx; }
+    if (EN[k]) { p.e = EN[k][0]; p.es = EN[k][1]; }
+    P.push(p);
+  });
+}
+for (const v of KVOLS) addVol(v);
+window.AAEN_SRC = window.AAEN_SRC || {}; const EN_SRC = window.AAEN_SRC;
+WORKS.forEach(W => { W.words = 0; W.first = null; });
+
+/* ── the index: folded word → pages; and the forms each key stands for ── */
+const IDX = { aa: null, clean: null, en: null };
+function buildIndex(layer, from, I) {
+  const post = I ? I.post : new Map(), forms = I ? I.forms : new Map();
+  for (let pi = from || 0; pi < P.length; pi++) { const p = P[pi];
+    const s = layer === 'en' ? (p.e || '') : layer === 'clean' && p.c ? p.c : p.t;
+    if (layer === 'clean' && !p.c) continue;
+    if (layer === 'en' && !p.e) continue;
+    let n = 0;
+    eachTok(s, w => {
+      n++;
+      const lw = lowerKey(w), k = fold(lw);
+      let a = post.get(k); if (!a) { a = []; post.set(k, a); }
+      if (a[a.length - 1] !== p.i) a.push(p.i);
+      let f = forms.get(k); if (!f) { f = new Map(); forms.set(k, f); }
+      f.set(lw, (f.get(lw) || 0) + 1);
+    });
+    if (layer === 'aa') { p.n = n; if (p.w >= 0) { WORKS[p.w].words += n; if (WORKS[p.w].first == null) WORKS[p.w].first = p.i; } VOLW[p.v] = (VOLW[p.v] || 0) + n; }
+  }
+  if (I) { I._k = null; return I; }
+  return { post, forms, _k: null, get keys() { return this._k || (this._k = [...this.post.keys()]); } };
+}
+function idx() {
+  if (S.ens) return IDX.en || (IDX.en = buildIndex('en'));
+  if (S.clean && !IDX.clean) IDX.clean = buildIndex('clean');
+  return S.clean ? IDX.clean : IDX.aa;
+}
+const deOf = p => (S.clean && p.c) ? p.c : p.t;
+const textOf = p => S.ens ? (p.e || '') : deOf(p);
+const TOKC = new Map();
+function toks(p) {
+  const key = (S.ens ? 'e' : S.clean && p.c ? 'c' : 'a') + p.i; let a = TOKC.get(key); if (a) return a;
+  a = []; eachTok(textOf(p), (w, b, e) => { const lw = lowerKey(w); a.push({ k: fold(lw), l: lw, s: b, e }); });
+  if (TOKC.size > 4000) TOKC.clear();
+  TOKC.set(key, a); return a;
+}
+
+/* ── English: English word → German and Latin forms, from the glossaries ── */
+const EN = new Map();         // english → { de: Set(lower forms), la: Set(phrases), src }
+function enAdd(en, kind, form) {
+  en = en.toLowerCase().replace(/^(to|the|a|an) /, '').replace(/\(.*?\)/g, '').trim();
+  if (!en || en.length < 2 || /[^a-z \-']/.test(en)) return;
+  let e = EN.get(en); if (!e) { e = { de: new Set(), la: new Set(), rde: new Set(), rla: new Set() }; EN.set(en, e); }
+  e[kind].add(form);
+}
+function buildEnglish() {
+  for (const [form, g] of Object.entries(GLOSS)) {
+    if (form.length < 3 || STOP.has(form)) continue;
+    String(g).split(/[;,/]/).forEach(x => { x = x.trim(); if (x && x.split(' ').length <= 3) enAdd(x, 'de', form.toLowerCase()); });
+  }
+  for (const L of LEX) {
+    const la = [L.la].concat(L.forms || []);
+    const main = new Set((L.en || []).map(x => x.toLowerCase().replace(/\(.*?\)/g, '').trim()));
+    [].concat(L.en || [], L.en_search || []).forEach(en => {
+      const m = main.has(en.toLowerCase().replace(/\(.*?\)/g, '').trim());
+      la.forEach(f => enAdd(en, m ? 'la' : 'rla', f.toLowerCase()));
+      (L.de || []).forEach(d => enAdd(en, m ? 'de' : 'rde', d.toLowerCase().replace(/^(der|die|das) /, '')));
+    });
+  }
+}
+function enLookup(w) {
+  w = w.toLowerCase();
+  const tries = [w, w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ments?$/, 'ment')];
+  for (const t of tries) if (EN.has(t)) return EN.get(t);
+  return null;
+}
+/* ═══ Kant's terminology (data/kant-terms.js, made by vol-src/kant_terms.py): each term's German as the AA prints
+   it, its Latin, its English and the translators' other renderings. An English term searches the German and Latin
+   in all their forms (innere, inneren, innern Möglichkeit…); the index is in the Terms tab. ═══ */
+const KT = window.KANT_TERMS || [];
+const KTEN = new Map(), KTKEY = new Map();   // English rendering → terms; folded German or Latin → term
+const FUNCW = new Set('an aus auf bei durch für gegen in mit nach ohne über um unter von vor wider zu zur zum der die das des dem den ein eine einer eines einem einen und oder als wie selbst sich nicht a ab ad cum de e ex in per pro sub et seu vel non sive'.split(' '));
+const ktKey = s => (String(s).match(TOKRE) || []).map(w => fold(lowerKey(w))).join(' ');
+const ktEnKey = s => String(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/^(to|the|a|an) /, '').replace(/[^a-z' -]/g, ' ').replace(/\s+/g, ' ').trim();
+function buildTerms() {
+  for (const E of KT) {
+    for (const en of [E.en, ...(E.en_alt || [])]) { const k = ktEnKey(en); if (k.length < 2) continue; let a = KTEN.get(k); if (!a) KTEN.set(k, a = []); if (!a.includes(E)) a.push(E); }
+    for (const f of [E.de, ...(E.de_aa || []), ...(E.la || [])]) { const k = ktKey(f); if (k && !KTKEY.has(k)) KTKEY.set(k, E); }
+  }
+}
+function ktLookupEn(w) {
+  const k = ktEnKey(w); if (!k) return null;
+  return KTEN.get(k) || KTEN.get(k.replace(/ies\b/g, 'y').replace(/(?<!s)s\b/g, '')) || null;
+}
+/* a German word's inflected forms: an adjective with its endings, a noun with its case and plural endings */
+function deForms(w) {
+  const lw = lowerKey(w);
+  if (FUNCW.has(lw) || lw.length < 3) return [lw];
+  if (/^[A-ZÄÖÜ]/.test(w)) return ['', 's', 'es', 'e', 'en', 'n', 'er', 'ern', 'ns'].map(x => lw + x);
+  // the stem: analytisches → analytisch, innere → inner, reiner → rein (but sicher, ander stay)
+  let st = lw.replace(/(es|en|em|e)$/, '');
+  if (st.length < 3) st = lw;
+  if (st === lw && /er$/.test(lw)) { const s2 = lw.slice(0, -2); if (/(isch|lich|ig|bar|sam|haft|los|iv|al|ell|är|ös|ent|ant|rein|klein|allgemein|ein)$/.test(s2)) st = s2; }
+  const f = new Set([lw]); ['', 'e', 'en', 'er', 'es', 'em'].forEach(x => f.add(st + x));
+  if (/e[rl]$/.test(st)) f.add(st + 'n');
+  return [...f];
+}
+/* one form of a term as a sequence of query patterns; null when a word of it is not in the texts */
+function ktSeq(form, german) {
+  const I = idx(), ws = String(form).match(TOKRE) || []; if (!ws.length) return null;
+  const seq = [];
+  for (const w of ws) {
+    const keys = new Set((german ? deForms(w) : [lowerKey(w)]).map(fold).filter(k => I.post.has(k)));
+    if (!keys.size) return null;
+    seq.push({ raw: w, keys });
+  }
+  return seq;
+}
+/* the search forms of a term: [{id, form, kind, rel, seq, n}]; the other German expressions only on request */
+function ktExpand(E, out) {
+  out = out || []; const I = idx();
+  const add = (form, kind, rel, german) => {
+    if (!form) return;
+    const have = out.find(o => o.kind === kind && o.form.toLowerCase() === form.toLowerCase());
+    if (have) { if (!rel) have.rel = false; return; }
+    const seq = ktSeq(form, german); if (!seq) return;
+    out.push({ id: 'kt:' + kind + ':' + form, form, kind, rel, seq, n: Math.min(...seq.map(x => [...x.keys].reduce((a, k) => a + I.post.get(k).length, 0))) });
+  };
+  [E.de, ...(E.de_aa || [])].forEach(f => add(f, 'de', false, true));
+  [...(E.la || []), ...(E.la_forms || [])].forEach(f => add(f, 'la', false, false));
+  (E.de_alt || []).forEach(f => add(f, 'de', true, true));
+  return out;
+}
+/* the pages a term is on (its German and Latin, all forms), for the index */
+const KTN = new Map();
+function ktPages(E) {
+  if (KTN.has(E)) return KTN.get(E);
+  const ex = ktExpand(E).filter(x => !x.rel), set = new Set();
+  const save = S.ens; S.ens = false;
+  try {
+    ex.filter(x => x.seq.length === 1).forEach(x => unitPages({ alts: [x.seq] }).forEach(i => set.add(i)));
+    const multi = ex.filter(x => x.seq.length > 1).map(x => x.seq);
+    if (multi.length) run({ comp: [{ units: [{ alts: multi }], not: [] }] }, { all: true }).forEach(r => set.add(r.p.i));
+  } finally { S.ens = save; }
+  KTN.set(E, set.size); return set.size;
+}
+/* the forms an English word stands for, as sequences of query patterns */
+function enExpand(w) {
+  const kts = ktLookupEn(w) || [], e = enLookup(w);
+  if (!e && !kts.length) return null;
+  const I = idx(), out = [];
+  // a term whose headword is the English searched comes first; one that only lists it as another rendering is offered
+  const hk = ktEnKey(w), head = kts.filter(E => ktEnKey(E.en) === hk || ktEnKey(E.en).replace(/s\b/g, '') === hk.replace(/s\b/g, ''));
+  // with no such term: a broader one (possibility, for internal possibility) is only offered
+  const nw = x => ktEnKey(x).split(' ').length, broad = E => !head.length && nw(E.en) < nw(w);
+  const side = E => (head.length && !head.includes(E)) || (broad(E) && kts.some(F => !broad(F)));
+  [...kts.filter(E => !side(E)), ...kts.filter(side)].forEach(E => { const n0 = out.length; ktExpand(E, out); if (side(E)) out.slice(n0).forEach(x => x.rel = true); });
+  if (!e) { out.sort((a, b) => a.rel - b.rel || b.n - a.n); return out.slice(0, 48); }
+  const main = new Set([...e.de, ...e.la].map(f => f));
+  const add = (form, kind) => {
+    const ws = form.split(/\s+/).filter(Boolean); if (!ws.length) return;
+    // German: each word in all its inflected forms (kategorischer Imperativ → der kategorische Imperativ, des kategorischen Imperativs)
+    const seq = ws.map(x => ({ raw: x, keys: new Set((kind === 'de' ? deForms(x) : [lowerKey(x)]).map(fold).filter(k => I.post.has(k))) }));
+    if (!seq.every(x => x.keys.size)) return;
+    const id = kind + ':' + form;
+    if (out.some(o => o.id === id || o.kind === kind && o.form.toLowerCase() === form.toLowerCase())) return;
+    out.push({ id, form, kind, rel: !main.has(form), seq, n: Math.min(...seq.map(x => [...x.keys].reduce((a, k) => a + I.post.get(k).length, 0))) });
+  };
+  e.de.forEach(f => add(f, 'de')); e.la.forEach(f => add(f, 'la'));
+  e.rla.forEach(f => add(f, 'la')); e.rde.forEach(f => add(f, 'de'));
+  // German: when a noun or adjective is listed, its inflected forms come too
+  out.sort((a, b) => a.rel - b.rel || b.n - a.n);
+  return out.slice(0, 48);
+}
+const isGermanOrLatin = w => { const I = IDX.aa; return I.post.has(fold(lowerKey(w))) && I.post.get(fold(lowerKey(w))).length >= 3; };
+
+/* ═══ the query ═══
+   words     all of them, within S.near words of each other (any order)
+   "a b"     the words together, in order
+   x*  *x    any ending / beginning;   /regex/  matched against each word as printed
+   -word     pages without it;   A OR B   either                                   */
+function parseQuery(q) {
+  const alts = [];
+  const parts = [];
+  { let cur = '', inq = false; const toksq = q.match(/"[^"]*"|\/[^/]+\/|\S+/g) || [];
+    let alt = []; for (const t of toksq) { if (t === 'OR' || t === '|') { alts.push(alt); alt = []; } else alt.push(t); } alts.push(alt); }
+  return alts.filter(a => a.length).map(a => {
+    const units = [], not = [];
+    for (let t of a) {
+      if (t.startsWith('-') && t.length > 1) { not.push(t.slice(1).replace(/^"|"$/g, '')); continue; }
+      if (t.startsWith('"')) { const ws = t.replace(/"/g, '').trim().split(/\s+/).filter(Boolean); if (ws.length) units.push({ raw: t, phrase: ws }); continue; }
+      units.push({ raw: t, word: t });
+    }
+    return { units, not };
+  });
+}
+function patKeys(pat) {
+  const I = idx();
+  if (/^\/.+\/$/.test(pat)) {
+    let re; try { re = new RegExp('^(?:' + pat.slice(1, -1) + ')$', 'i'); } catch (e) { return { keys: new Set(), forms: null }; }
+    const keys = new Set(), forms = new Set();
+    for (const [k, f] of I.forms) for (const l of f.keys()) if (re.test(l)) { keys.add(k); forms.add(l); }
+    return { keys, forms };
+  }
+  const lw = lowerKey(pat);
+  if (/[*?]/.test(lw)) {
+    const parts = lw.split(/([*?])/);
+    let src = '^';
+    for (const x of parts) src += x === '*' ? '.*' : x === '?' ? '.' : (S.loose ? fold(x) : x).replace(/[.+^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(src + '$');
+    const keys = new Set(), forms = S.loose ? null : new Set();
+    if (S.loose) {
+      for (const k of I.keys) if (re.test(k)) keys.add(k);
+      // and the words as printed: folding a whole word can change what a truncated pattern ends on (eingekleid* is to
+      // find eingekleidt, folded eingekleit)
+      const raw = new RegExp('^' + parts.map(x => x === '*' ? '.*' : x === '?' ? '.' : x.replace(/[.+^${}()|[\]\\]/g, '\\$&')).join('') + '$');
+      for (const [k, f] of I.forms) if (!keys.has(k)) for (const l of f.keys()) if (raw.test(l)) { keys.add(k); break; }
+    }
+    else for (const [k, f] of I.forms) for (const l of f.keys()) if (re.test(l)) { keys.add(k); forms.add(l); }
+    return { keys, forms };
+  }
+  const k = fold(lw);
+  return { keys: I.post.has(k) ? new Set([k]) : new Set(), forms: S.loose ? null : new Set([lw]) };
+}
+/* an English phrase word for word (non-sensible intuition → nichtsinnlich… Anschauung): searched beside the glossary's
+   term for it, which may be an interpretation (intellectual intuition) rather than the words */
+function enLiteral(ph) {
+  const ws = ph.split(' ').filter(Boolean); if (ws.length < 2 || ws.length > 3) return null;
+  const seq = [];
+  for (const w of ws) {
+    const ex = (enExpand(w) || []).filter(x => !x.rel && x.kind === 'de' && x.seq.length === 1);
+    if (!ex.length) return null;
+    const keys = new Set(); ex.forEach(x => x.seq[0].keys.forEach(k => keys.add(k)));
+    seq.push({ raw: ex[0].form, keys });
+  }
+  const I = idx();
+  return { id: 'lit:' + ph, form: seq.map(x => x.raw).join(' ') + ' (word for word)', kind: 'de', rel: false, seq, n: Math.min(...seq.map(x => [...x.keys].reduce((a, k) => a + (I.post.get(k) || []).length, 0))) };
+}
+/* compile: every unit becomes a list of alternative sequences of {keys, forms} */
+/* translators differ: Guyer–Wood's sensible is Meiklejohn's sensuous (the B Critique here); an English search takes both */
+const ENVAR = [[/\bsensible\b/g, 'sensuous'], [/\bsensuous\b/g, 'sensible'], [/\bsensibly\b/g, 'sensuously'], [/\bsensuously\b/g, 'sensibly']];
+function enVariants(ph) { const out = new Set([ph]); for (const [re, to] of ENVAR) { re.lastIndex = 0; if (re.test(ph)) out.add(ph.replace(re, to)); } return [...out]; }
+const enSeq = x => x.split(/[\s-]+/).filter(Boolean).map(w => patKeys(w));
+function compile(q) {
+  let alts = parseQuery(q); const info = { en: [], unknown: [] };
+  const ENSMALL = new Set(['of','the','a','an','to','and','for','with','by','from','as','is','are','be','on','into','its','it']);
+  const enOnly = u => (enLookup(u.word) || ktLookupEn(u.word)) && !isGermanOrLatin(u.word);
+  if (S.english && !S.ens) alts = alts.map(a => {
+    const ws = a.units.filter(u => u.word && /^[a-z'-]+$/i.test(u.word));
+    if (ws.length > 1 && ws.length === a.units.length) {
+      const ph = ws.map(u => u.word.toLowerCase()).join(' ');
+      if ((EN.has(ph) || ktLookupEn(ph)) && !KTKEY.has(ktKey(ph))) return { units: [{ raw: ph, word: ph, enPhrase: true }], not: a.not };
+      // an English question: its words that are also German or Latin (inner, idea) are read as English too
+      const forceEn = ws.some(enOnly);
+      const content = a.units.filter(u => !ENSMALL.has(u.word.toLowerCase()));
+      if (content.length && content.length < a.units.length && content.some(enOnly)) return { units: content, not: a.not, forceEn };
+      return { units: a.units, not: a.not, forceEn };
+    }
+    return a;
+  });
+  // the English translations: an English term also finds its other renderings (inner / internal / intrinsic)
+  if (S.ens) alts = alts.map(a => {
+    const ws = a.units.filter(u => u.word && /^[a-z'-]+$/i.test(u.word));
+    if (!ws.length || ws.length !== a.units.length) return a;
+    const ph = ws.map(u => u.word.toLowerCase()).join(' '), kts = ktLookupEn(ph);
+    const syn = [...new Set([...(kts ? kts.flatMap(E => [E.en, ...(E.en_alt || [])]).map(ktEnKey) : []), ph].flatMap(enVariants).filter(Boolean))];
+    if (syn.length < 2) return a;
+    info.syn = { q: ph, syn };
+    return { units: [{ raw: ph, syn }], not: a.not };
+  });
+  const comp = alts.map(a => {
+    const units = a.units.map(u => {
+      if (u.phrase) return { raw: u.raw, alts: S.ens ? enVariants(u.phrase.join(' ').toLowerCase()).map(enSeq) : [u.phrase.flatMap(w => /\p{L}-\p{L}/u.test(w) ? w.split('-').filter(Boolean) : [w]).map(w => patKeys(w))] };
+      if (u.syn) return { raw: u.raw, alts: u.syn.map(enSeq).filter(seq => seq.every(pk => pk.keys.size)) };
+      const pk = patKeys(u.word);
+      if (u.enPhrase) { const ex = enExpand(u.word) || [], lit = enLiteral(u.word); if (lit && !ex.some(x => x.seq.length === lit.seq.length && x.seq.every((y, i) => [...lit.seq[i].keys].every(k => y.keys.has(k))))) ex.unshift(lit); info.en.push({ word: u.word, ex }); return { raw: u.raw, en: u.word, alts: ex.filter(x => x.rel ? S.enOn.has(x.id) : !S.enOff.has(x.id)).map(x => x.seq) }; }
+      const english = S.english && !S.ens && /^[a-z][a-z'-]*$/i.test(u.word) && !/[*?]/.test(u.word);
+      if (english) {
+        const ex = enExpand(u.word);
+        if (ex && ex.length && (!pk.keys.size || !isGermanOrLatin(u.word) || /^[a-z]/.test(u.word) && ex.length)) {
+          // a word that is rare in the texts (existence: a few French quotations) but whose German and Latin are common is English
+          const own = pk.keys.size ? Math.max(...[...pk.keys].map(k => (idx().post.get(k) || []).length)) : 0;
+          const rare = own < 50 && ex.filter(x => !x.rel).reduce((t, x) => t + x.n, 0) > 20 * own;
+          const useEn = !pk.keys.size || !isGermanOrLatin(u.word) || a.forceEn || rare;
+          if (useEn || S.enForce.has(u.word.toLowerCase())) {
+            const on = ex.filter(x => x.rel ? S.enOn.has(x.id) : !S.enOff.has(x.id));
+            info.en.push({ word: u.word, ex });
+            return { raw: u.raw, en: u.word, alts: on.map(x => x.seq) };
+          }
+          info.en.push({ word: u.word, ex, offered: true });
+        }
+      }
+      // a hyphenated word (non-sensuous, a priori-Erkenntniß): as one word or as its pieces in a row
+      if (!pk.keys.size && /\p{L}-\p{L}/u.test(u.word) && !/[*?\/]/.test(u.word)) {
+        const al = [], j = patKeys(u.word.replace(/-/g, '')), parts = u.word.split('-').filter(Boolean).map(w => patKeys(w));
+        if (j.keys.size) al.push([j]); if (parts.every(x => x.keys.size)) al.push(parts);
+        if (al.length) return { raw: u.raw, alts: al };
+      }
+      if (!pk.keys.size) info.unknown.push(u.word);
+      return { raw: u.raw, alts: [[pk]] };
+    });
+    const not = a.not.map(w => patKeys(w));
+    return { units, not };
+  });
+  return { comp, info };
+}
+function unitPages(u) {
+  const I = idx(), set = new Set();
+  for (const seq of u.alts) {
+    let cand = null;
+    for (const pk of seq) {
+      const s = new Set(); for (const k of pk.keys) for (const i of (I.post.get(k) || [])) s.add(i);
+      cand = cand ? new Set([...cand].filter(i => s.has(i))) : s;
+      if (!cand.size) break;
+    }
+    if (cand) cand.forEach(i => set.add(i));
+  }
+  return set;
+}
+const okTok = (pk, t) => pk.keys.has(t.k) && (!pk.forms || pk.forms.has(t.l));
+function unitPositions(u, T) {
+  const out = [];
+  for (const seq of u.alts) {
+    for (let i = 0; i + seq.length <= T.length; i++) {
+      let ok = true; for (let j = 0; j < seq.length; j++) if (!okTok(seq[j], T[i + j])) { ok = false; break; }
+      if (ok) out.push([i, i + seq.length - 1]);
+    }
+  }
+  return out.sort((a, b) => a[0] - b[0]);
+}
+function inScope(p) {
+  if (!S.vols.has(p.v)) return false;
+  if (p.w < 0) return S.appar && !S.works.size;
+  if (S.works.size && !S.works.has(p.w)) return false;
+  if (WORKS[p.w].pred) return true;              // the year range is Kant's; a predecessor's text is in when its chip is on
+  const y = WORKS[p.w].year; return y >= S.y0 && y <= S.y1;
+}
+/* run a compiled query: [{ p, spans:[[s,e]] }] */
+function run(C, opts) {
+  opts = opts || {};
+  const res = new Map(), near = S.near;
+  for (const a of C.comp) {
+    if (!a.units.length) continue;
+    let cand = null;
+    for (const u of a.units) { const s = unitPages(u); cand = cand ? new Set([...cand].filter(i => s.has(i))) : s; if (!cand.size) break; }
+    if (!cand || !cand.size) continue;
+    for (const pk of a.not) { const bad = unitPages({ alts: [[pk]] }); cand = new Set([...cand].filter(i => !bad.has(i))); }
+    for (const i of cand) {
+      const p = P[i]; if (!opts.all && !inScope(p)) continue;
+      const T = toks(p);
+      const pos = a.units.map(u => unitPositions(u, T));
+      if (pos.some(x => !x.length)) continue;
+      const spans = [];
+      if (a.units.length === 1) pos[0].forEach(([s, e]) => spans.push([T[s].s, T[e].e]));
+      else {
+        for (const [s0, e0] of pos[0]) {
+          let lo = s0, hi = e0, ok = true;
+          for (let k = 1; k < pos.length; k++) {
+            let best = null;
+            for (const [s, e] of pos[k]) { const d = s > e0 ? s - e0 : s0 > e ? s0 - e : 0; if (d <= near + 1 && (!best || d < best.d)) best = { s, e, d }; }
+            if (!best) { ok = false; break; }
+            lo = Math.min(lo, best.s); hi = Math.max(hi, best.e);
+          }
+          if (ok && !spans.some(sp => sp[0] <= T[lo].s && sp[1] >= T[hi].e)) spans.push([T[lo].s, T[hi].e]);
+        }
+      }
+      if (!spans.length) continue;
+      const r = res.get(i); if (r) r.spans.push(...spans); else res.set(i, { p, spans });
+    }
+  }
+  const out = [...res.values()];
+  out.forEach(r => { r.spans.sort((a, b) => a[0] - b[0]); r.spans = r.spans.filter((s, k, A) => !k || s[0] >= A[k - 1][1]); });
+  return out.sort((a, b) => a.p.i - b.p.i);
+}
+
+/* ═══ context: keep only the hits that have other words (any search: German, Latin, English) within W words ═══ */
+function tokRange(T, sp) {
+  let i = T.findIndex(t => t.e > sp[0]); if (i < 0) i = T.length - 1;
+  let j = i; while (j + 1 < T.length && T[j + 1].s < sp[1]) j++;
+  return [i, j];
+}
+function ctxFilter(hits, CC, W) {
+  const pages = new Set(); for (const a of CC.comp) { let c = null; for (const u of a.units) { const s = unitPages(u); c = c ? new Set([...c].filter(i => s.has(i))) : s; } if (c) c.forEach(i => pages.add(i)); }
+  const out = [];
+  for (const r of hits) {
+    if (!pages.has(r.p.i)) continue;
+    const T = toks(r.p), keep = [], cx = [];
+    const per = CC.comp.map(a => ({ a, pos: a.units.map(u => unitPositions(u, T)) })).filter(x => x.a.units.length && x.pos.every(p => p.length));
+    for (const sp of r.spans) {
+      const [i, j] = tokRange(T, sp); let ok = false;
+      for (const { pos } of per) {
+        const near = pos.map(ps => ps.filter(([s, e]) => !W || (s <= j + W && e >= i - W) ).filter(([s, e]) => e < i || s > j));
+        if (near.every(n => n.length)) { ok = true; near.forEach(n => n.forEach(([s, e]) => cx.push([T[s].s, T[e].e]))); }
+      }
+      if (ok) keep.push(sp);
+    }
+    if (keep.length) out.push({ p: r.p, spans: keep, cx });
+  }
+  return out;
+}
+const KWW = 80;
+function kwicSide(p, sp) {
+  const T = toks(p), [i, j] = tokRange(T, sp);
+  return { l: i > 0 ? T[i - 1].k : '', r: j + 1 < T.length ? T[j + 1].k : '' };
+}
+function kwicRows(a, b) {
+  const clean = x => esc(x.replace(/\s+/g, ' '));
+  let h = '<table class="kwic"><colgroup><col style="width:160px"><col><col style="width:150px"><col></colgroup>';
+  S.flat.slice(a, b).forEach((x, n) => {
+    const p = x.h.p, k = a + n, s = textOf(p), L = s.slice(Math.max(0, x.sp[0] - KWW), x.sp[0]), R = s.slice(x.sp[1], x.sp[1] + KWW);
+    h += '<tr data-hit="' + k + '"' + (k === S.cur ? ' class="cur"' : '') + ' title="' + esc(citeShort(p)) + '"><td class="ref">' + esc(citeShort(p)) + '</td><td class="l"><span>' + clean(L) + '</span></td><td class="k"><mark>' + clean(s.slice(x.sp[0], x.sp[1])) + '</mark></td><td class="r">' + clean(R) + '</td></tr>';
+  });
+  h += '</table>';
+  if (b < S.flat.length) h += '<div style="padding:10px"><button class="btn" id="more">Show more (' + (S.flat.length - b).toLocaleString('en') + ' left)</button></div>';
+  return h;
+}
+function ctxBar() {
+  const v = x => '<span class="chip ' + (S.view === x[0] ? 'on' : '') + '" data-view="' + x[0] + '">' + x[1] + '</span>';
+  return '<form class="ctxbar small" id="ctxform"><b>In context:</b> only where it comes with <input id="ctxq" value="' + esc(S.ctx) + '" placeholder="e.g. Gott · Dasein · existence · &quot;real ground&quot;" title="Any search: German, Latin or English, phrases in quotes, A OR B"> within <select id="cw">' +
+    [[10, '10 words'], [25, '25 words'], [50, '50 words'], [100, '100 words'], [0, 'the same page']].map(([n, t]) => '<option value="' + n + '"' + (S.cw === n ? ' selected' : '') + '>' + t + '</option>').join('') + '</select> <button class="btn sm" type="submit">Apply</button>' +
+    (S.ctx ? ' <span class="lnk" id="ctxclear" style="cursor:pointer;color:var(--acc)">clear</span>' : '') +
+    '<span style="margin-left:auto">Show: ' + v(['pass', 'passages']) + ' ' + v(['kwic', 'keyword in context']) + '</span>' +
+    (S.view === 'kwic' ? ' <select id="kwsort" title="Sort the lines"><option value="aa">in AA order</option><option value="left"' + (S.kwsort === 'left' ? ' selected' : '') + '>by the word before</option><option value="right"' + (S.kwsort === 'right' ? ' selected' : '') + '>by the word after</option></select>' : '') + '</form>';
+}
+
+/* ═══ state, settings, URL ═══ */
+const S = { q: '', vols: new Set(VOLS), works: new Set(), y0: 1747, y1: 1803, loose: true, english: true, ens: false, showEn: localStorage.getItem('kc-showEn') !== '0', clean: false, appar: false, near: 10, sort: 'corpus',
+  enOff: new Set(), enOn: new Set(), enForce: new Set(), meaning: false, ctx: '', cw: 25, view: 'pass', kwsort: 'aa', tab: 'search', at: null, hits: [], flat: [], cur: -1, shown: 200, readerEn: null };
+const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('kc.' + k)) ?? d; } catch (e) { return d; } }, set: (k, v) => localStorage.setItem('kc.' + k, JSON.stringify(v)) };
+function toHash() {
+  const h = new URLSearchParams();
+  if (S.q) h.set('q', S.q);
+  if (S.vols.size < VOLS.length) h.set('v', [...S.vols].join(','));
+  if (S.works.size) h.set('w', [...S.works].map(k => WORKS[k].abbr).join(','));
+  if (S.y0 !== 1747 || S.y1 !== 1803) h.set('y', S.y0 + '-' + S.y1);
+  if (!S.loose) h.set('exact', '1'); if (!S.english) h.set('en', '0'); if (S.clean) h.set('clean', '1'); if (S.ens) h.set('ens', '1'); if (S.appar) h.set('notes', '1');
+  if (S.near !== 10) h.set('near', S.near); if (S.sort !== 'corpus') h.set('sort', S.sort);
+  if (S.tab !== 'search') h.set('tab', S.tab);
+  if (S.meaning && S.q) h.set('by', 'meaning');
+  if (S.ctx) { h.set('ctx', S.ctx); if (S.cw !== 25) h.set('cw', S.cw); }
+  if (S.view !== 'pass') h.set('view', S.view); if (S.kwsort !== 'aa') h.set('ks', S.kwsort);
+  if (S.at) h.set('at', S.at.v + ':' + (S.at.pg ?? ('pdf' + S.at.pdf)));
+  const s = h.toString().replace(/%3A/g, ':').replace(/%2C/g, ',');
+  history.replaceState(null, '', s ? '#' + s : location.pathname);
+}
+function fromHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  S.q = h.get('q') || '';
+  S.vols = new Set(h.get('v') ? h.get('v').split(',').map(Number).filter(n => VOLS.includes(n)) : VOLS);
+  S.works = new Set((h.get('w') || '').split(',').filter(Boolean).map(a => WORKS.findIndex(W => W.abbr === a)).filter(k => k >= 0));
+  const y = (h.get('y') || '').split('-').map(Number); S.y0 = y[0] || 1747; S.y1 = y[1] || 1803;
+  S.loose = h.get('exact') !== '1'; S.english = h.get('en') !== '0'; S.clean = h.get('clean') === '1'; S.ens = h.get('ens') === '1'; S.appar = h.get('notes') === '1'; S.meaning = h.get('by') === 'meaning';
+  S.near = +(h.get('near') || 10); S.sort = h.get('sort') || 'corpus'; S.tab = h.get('tab') || 'search';
+  S.ctx = h.get('ctx') || ''; S.cw = h.has('cw') ? +h.get('cw') : 25; S.view = h.get('view') === 'kwic' ? 'kwic' : 'pass'; S.kwsort = h.get('ks') || 'aa';
+  const at = h.get('at'); S.at = null;
+  if (at) { const m = at.match(/^(\d{1,3}):(pdf)?(\d+)$/); if (m) S.at = m[2] ? { v: +m[1], pdf: +m[3] } : { v: +m[1], pg: +m[3] }; }
+}
+function syncControls() {
+  $('#q').value = S.q; $('#loose').checked = S.loose; $('#english').checked = S.english; $('#clean').checked = S.clean; $('#ens').checked = S.ens; $('#appar').checked = S.appar;
+  $('#near').value = S.near; $('#sort').value = S.sort; $('#y0').value = S.y0; $('#y1').value = S.y1;
+  drawVols(); drawWorkList();
+}
+
+/* ═══ citations ═══ */
+const workName = k => k >= 0 ? WORKS[k] : null;
+/* where a passage is: "AA 16:236" for Kant, "BM § 7" for a predecessor */
+const labShort = p => String(p.lab || ('§ ' + p.pg)).split(' · ')[0];
+function ref(p) { return isPred(p) ? PREDV.get(p.v).abbr + ' ' + labShort(p) : 'AA ' + p.v + ':' + (p.pg ?? '—'); }
+function citeShort(p) { if (isPred(p)) return PREDV.get(p.v).short + ', ' + labShort(p); const W = workName(p.w), ab = abOf(p); return (W ? W.abbr + ', ' : '') + 'AA ' + p.v + ':' + (p.pg ?? '—') + (ab ? ' (' + ab + ')' : ''); }
+function citeFull(p) { if (isPred(p)) { const c = PREDV.get(p.v); return c.author + ', ' + c.title + ' (' + c.ed + '), ' + labShort(p) + '.'; } const W = workName(p.w); return 'Kant, ' + (W ? W.title.replace(/ \(.*?\)$/, '') + ' (' + W.year + '), ' : '') + 'AA ' + p.v + ':' + (p.pg ?? ('PDF p. ' + p.pdf)) + (abOf(p) ? ', ' + abOf(p) : '') + '.'; }
+function pageOf(v, pg) { return P.find(p => p.v === v && p.pg === pg) || null; }
+function scanURL(p) {
+  if (isPred(p)) { const c = PREDV.get(p.v), m = String(p.lab || '').match(/scan p\. (\d+)/); return c.ocr && m ? 'https://archive.org/details/' + c.ocr.split(' ')[0] + '/page/n' + (+m[1] - 1) : ''; }
+  if (p.sf && /^https?:/.test(SCANS[p.sf] || '')) return SCANS[p.sf] + '/page/n' + (p.pdf - 1);   // the Archive's page viewer
+  return '';   /* the online copy: no local scans */
+}
+
+/* ═══ drawing: side panel ═══ */
+function drawVols() {
+  $('#vols').innerHTML = KVOLS.map(v => '<span class="chip ' + (S.vols.has(v) ? 'on' : 'off') + '" data-vol="' + v + '" title="' + esc(volTitle(v)) + '">' + ROMAN(v) + '</span>').join('') +
+    ' <span class="chip" data-vol="all" title="Kant and every predecessor">all</span> <span class="chip" data-vol="kant" title="Kant’s volumes only">Kant only</span>' +
+    (PRED.length ? '<div class="tiny muted" style="margin:8px 0 3px">PREDECESSORS · <span class="lnk" data-vol="pred" style="cursor:pointer" title="Only the predecessors">only these</span></div>' +
+      AUTHORS.map(a => { const vs = PRED.filter(c => c.author === a), on = vs.filter(c => S.vols.has(c.v)).length;
+        return '<div style="margin:2px 0;display:flex;flex-wrap:wrap;gap:4px"><span class="chip ' + (on === vs.length ? 'on' : on ? '' : 'off') + '" data-auth="' + esc(a) + '" title="All of ' + esc(a) + '"><b>' + esc(a) + '</b></span> ' +
+          vs.map(c => '<span class="chip ' + (S.vols.has(c.v) ? 'on' : 'off') + '" data-vol="' + c.v + '" title="' + esc(c.short + ' · ' + c.ed + ' · ' + c.n + ' §§' + (c.en_n ? ', ' + c.en_n + ' with English' : '')) + '">' + esc(c.abbr) + '</span>').join('') + '</div>'; }).join('') : '');
+}
+function volTitle(v) { if (isPred(v)) return PREDV.get(v).short; return WORKS.filter(W => W.vol === v).map(W => W.short).join(' · '); }
+function drawWorkList() {
+  let h = '';
+  for (const v of VOLS) {
+    h += '<div class="vh" data-wv="' + v + '">' + (isPred(v) ? esc(PREDV.get(v).author) : 'AA ' + v) + '</div>';
+    WORKS.forEach((W, k) => { if (W.vol === v) h += '<label><input type="checkbox" data-wk="' + k + '"' + (S.works.has(k) ? ' checked' : '') + '><span>' + esc(W.short) + ' <span class="muted">' + W.year + '</span></span></label>'; });
+  }
+  $('#wlist').innerHTML = h;
+  $('#wsel').textContent = S.works.size ? S.works.size + ' chosen · ' : '';
+  if (S.works.size) $('#wsel').innerHTML = S.works.size + ' chosen · <span style="cursor:pointer;color:var(--acc)" id="wclear">clear</span>';
+}
+function drawRecent() {
+  const r = LS.get('recent', []);
+  $('#recent').innerHTML = r.length ? r.slice(0, 12).map(q => '<div><span class="lnk" style="cursor:pointer;color:var(--acc)" data-ask="' + esc(q) + '">' + esc(q) + '</span></div>').join('') : '<span class="muted">Your searches appear here.</span>';
+}
+function remember(q) { if (!q) return; const r = LS.get('recent', []).filter(x => x !== q); r.unshift(q); LS.set('recent', r.slice(0, 30)); drawRecent(); }
+
+/* ═══ search results ═══ */
+function snippet(p, sp, w, cx) {
+  w = w || 110; const s = textOf(p); let a = Math.max(0, sp[0] - w), b = Math.min(s.length, sp[1] + w);
+  const clean = x => esc(x.replace(/\s+/g, ' '));
+  // the context words: widen the snippet to the nearest one and mark it
+  const near = (cx || []).filter(c => c[1] <= sp[0] || c[0] >= sp[1]).sort((x, y) => Math.abs(x[0] - sp[0]) - Math.abs(y[0] - sp[0]));
+  if (near.length) { const c = near[0]; a = Math.max(0, Math.min(a, c[0] - 40)); b = Math.min(s.length, Math.max(b, c[1] + 40)); }
+  const marks = [[sp[0], sp[1], '']].concat(near.filter(c => c[0] >= a && c[1] <= b).map(c => [c[0], c[1], 'cx'])).sort((x, y) => x[0] - y[0]);
+  let h = a > 0 ? '…' : '', at = a;
+  for (const [x, y, cl] of marks) { if (x < at) continue; h += clean(s.slice(at, x)) + '<mark' + (cl ? ' class="cx"' : '') + '>' + clean(s.slice(x, y)) + '</mark>'; at = y; }
+  return h + clean(s.slice(at, b)) + (b < s.length ? '…' : '');
+}
+function lexCards(q, info) {
+  if (!LEX.length) return '';
+  const words = (q.match(/"[^"]*"|\S+/g) || []).map(w => w.replace(/"/g, '').replace(/\*$/, '').toLowerCase()).filter(w => w.length > 2 && w !== 'or' && !w.startsWith('-'));
+  const phrase = q.replace(/"/g, '').toLowerCase().trim();
+  const found = [];
+  const push = L => { if (!found.includes(L)) found.push(L); };
+  for (const L of LEX) if ([L.la].concat(L.forms || []).map(x => x.toLowerCase()).includes(phrase)) push(L);
+  for (const L of LEX) if ([].concat(L.en || []).some(e => e.toLowerCase().replace(/\(.*?\)/g, '').trim() === phrase)) push(L);
+  for (const L of LEX) {
+    const la = [L.la].concat(L.forms || []).map(x => x.toLowerCase());
+    if (words.some(w => la.includes(w))) push(L);
+  }
+  for (const L of LEX) { if (found.length >= 6) break; if ((L.de || []).some(d => d.toLowerCase() === phrase || words.includes(d.toLowerCase()))) push(L); }
+  for (const L of LEX) { if (found.length >= 6) break; if ([].concat(L.en || [], L.en_search || []).some(e => e.toLowerCase() === phrase || words.includes(e.toLowerCase()))) push(L); }
+  if (!found.length) return '';
+  // folded away: one line naming them, opened on a click
+  return '<details class="small" style="margin:0 0 10px"><summary style="cursor:pointer" class="muted">The school Latin: ' + found.slice(0, 6).map(L => '<i>' + esc(L.la) + '</i>').join(', ') + ' (click for the cards)</summary><div style="margin-top:6px">' + found.slice(0, 6).map(lexCard).join('') + '</div></details>';
+}
+function ktFind(q, info) {
+  const found = [], push = E => { if (E && !found.includes(E)) found.push(E); };
+  const plain = q.replace(/"/g, '').trim();
+  push(KTKEY.get(ktKey(plain)));
+  (ktLookupEn(plain) || []).forEach(push);
+  (info.en || []).forEach(e => (ktLookupEn(e.word) || []).forEach(push));
+  (plain.match(/\S+/g) || []).forEach(w => { if (w.length > 3) push(KTKEY.get(ktKey(w))); });
+  return found;
+}
+function ktCards(q, info) {
+  if (!KT.length) return '';
+  const F = ktFind(q, info); if (!F.length) return '';
+  return '<h3 style="margin-top:4px">Kant’s terms</h3>' + F.slice(0, 3).map(E => ktCard(E)).join('') + (F.length > 3 ? '<div class="tiny muted" style="margin:-4px 0 10px">and ' + (F.length - 3) + ' more in the Terms tab</div>' : '');
+}
+function ktWhere(w) {
+  // "Beweisgrund, AA 2:77–79" → a link that opens the page
+  return esc(w).replace(/AA\s*(\d{1,2})\s*:\s*(\d{1,4})/g, (m, v, pg) => '<span class="lnk" style="cursor:pointer;color:var(--acc)" data-goto="' + v + ':' + pg + '">' + m + '</span>');
+}
+function ktCard(E, bare) {
+  const de = [E.de, ...(E.de_aa || []).filter(x => x !== E.de)];
+  const r = (l, x) => x ? '<div class="row"><span class="l">' + l + '</span>' + x + '</div>' : '';
+  return '<div class="card kt">' + (bare ? '' : '<div class="hd">' + esc(E.de) + (E.la && E.la.length ? ' · <i>' + esc(E.la[0]) + '</i>' : '') + ' · ' + esc(E.en) + ' <span class="muted small" style="font-weight:400">' + esc(E.field || '') + '</span></div>') +
+    r('German', esc(de.join('; ')) + (E.de_alt && E.de_alt.length ? ' <span class="muted">· also ' + esc(E.de_alt.join('; ')) + '</span>' : '')) +
+    r('Latin', E.la && E.la.length ? '<i>' + esc(E.la.join('; ')) + '</i>' : '') +
+    r('English', '<b>' + esc(E.en) + '</b>' + (E.en_alt && E.en_alt.length ? ' <span class="muted">· ' + esc(E.en_alt.join('; ')) + '</span>' : '')) +
+    (E.def ? '<div class="row" style="margin-top:4px">' + esc(E.def) + '</div>' : '') +
+    r('Where', (E.where || []).map(ktWhere).join(' · ')) +
+    r('See', (E.see || []).map(x => '<span class="lnk" style="cursor:pointer;color:var(--acc)" data-ask="' + esc(/\s/.test(x) ? '"' + x + '"' : x) + '">' + esc(x) + '</span>').join(', ')) +
+    '<div class="row small" style="margin-top:5px"><button class="btn sm" data-ask="' + esc(E.en) + '" data-askmode="term">Find it in Kant: all its German and Latin forms</button> <button class="btn sm" data-ensq="' + esc(E.en) + '">Find it in the English translations</button> <span class="tiny muted">on ' + ktPages(E).toLocaleString('en') + ' pages · made by machine, check what matters</span></div></div>';
+}
+function lexCard(L) {
+  const forms = [L.la].concat(L.forms || []).filter((x, i, A) => A.indexOf(x) === i);
+  const qq = lexQuery(L);
+  return '<div class="card"><div class="la"><i>' + esc(L.la) + '</i> <span class="muted small">' + esc(L.field || '') + '</span></div>' +
+    '<div class="row"><span class="l">English</span>' + esc((L.en || []).join('; ')) + '</div>' +
+    (L.de && L.de.length ? '<div class="row"><span class="l">German</span>' + esc(L.de.join('; ')) + '</div>' : '') +
+    '<div class="row" style="margin-top:4px">' + esc(L.def || '') + '</div>' +
+    (L.related && L.related.length ? '<div class="row small"><span class="l">See</span>' + L.related.map(r => '<span class="lnk" style="cursor:pointer;color:var(--acc)" data-ask="' + esc(/\s/.test(r) ? '"' + r + '"' : r) + '"><i>' + esc(r) + '</i></span>').join(', ') + '</div>' : '') +
+    '<div class="row small" style="margin-top:5px"><button class="btn sm" data-ask="' + esc(qq) + '">Find in Kant: Latin and German</button> <span class="muted tiny">' + esc(forms.slice(0, 6).join(', ')) + '</span></div></div>';
+}
+function lexQuery(L) {
+  const la = [L.la].concat(L.forms || []).filter((x, i, A) => A.indexOf(x) === i).map(x => /\s/.test(x) ? '"' + x + '"' : x);
+  const de = (L.de || []).map(d => d.replace(/^(der|die|das) /i, '')).map(d => /\s/.test(d) ? '"' + d + '"' : d);
+  return la.concat(de).join(' OR ');
+}
+function doSearch(push) {
+  if (S.par) { S.par = false; $('#main').classList.remove('parread'); }   // a new search: back to the results
+  S.q = $('#q').value.trim(); S.cur = -1; S.shown = 200; S.meaning = false;
+  showTab('search');
+  const ab = pageOfAB(S.q); if (ab) { openPage(ab); toHash(); return; }
+  const m = S.q.match(AAPAGE);
+  if (m) { const p = pageOf(+m[1], +m[2]); if (p) { openPage(p); toHash(); return; } }
+  if (!S.q) { $('#results').innerHTML = welcome(); toHash(); return; }
+  remember(S.q);
+  const t0 = performance.now();
+  const C = compile(S.q);
+  S.hits = run(C);
+  if (S.ctx.trim()) { const CC = compile(S.ctx); C.info.ctx = { en: CC.info.en, unknown: CC.info.unknown, before: S.hits.reduce((a, h) => a + h.spans.length, 0) }; S.hits = ctxFilter(S.hits, CC, S.cw); }
+  const ms = Math.round(performance.now() - t0);
+  drawResults(C, ms);
+  toHash();
+}
+/* ═══ search by meaning: Claude on this Mac writes the German and Latin ways Kant speaks of an idea
+   (/api/meaning: weighted searches in this page's own syntax); every page is scored by the searches it answers,
+   a rare one counting more; Claude can then read the best pages and say which really speak of it (/api/judge).
+   Both answers are kept by the server (data/meaning-cache.json). ═══ */
+const M = { q: '', terms: null, off: new Set(), judged: {} }, MEANING_NEAR = 40;
+const post = o => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
+function meaningOffer() {
+  return '<div class="small" style="margin:6px 0 10px"><button class="btn sm" id="mgo">Search by meaning</button> <span class="muted">also the passages that speak of <b>' + esc(S.q) + '</b> in other words</span></div>';
+}
+async function meaningSearch(q) {
+  q = String(q || '').trim(); if (!q) return;
+  S.q = q; S.meaning = true; showTab('search'); toHash();
+  if (M.q !== q) Object.assign(M, { q, terms: null, off: new Set(), judged: {} });
+  if (!SERVED) { $('#results').innerHTML = '<div class="note">Searching by meaning asks Claude on this Mac, through the little local server: open the app with <b>Open Jesus Kant Works Finder.command</b> (in the kant-corpus folder).</div>'; return; }
+  if (!M.terms) {
+    $('#results').innerHTML = '<div class="note">Asking Claude for the ways Kant writes of <b>' + esc(q) + '</b>… <span class="muted">(about half a minute the first time; kept for next time)</span></div>';
+    try {
+      const r = await fetch('/api/meaning', post({ q })), j = await r.json();
+      if (!r.ok) throw new Error(j.error || r.status);
+      if (M.q === q) M.terms = j.terms;
+    } catch (e) { if (S.meaning && S.q === q) $('#results').innerHTML = '<div class="note" style="color:var(--warn)">' + esc(e.message) + '</div>'; return; }
+  }
+  if (S.meaning && S.q === q) drawMeaning();
+}
+function meaningRank() {
+  // the searches are German and Latin, and words searched together need only share a paragraph (about forty words)
+  const keep = { english: S.english, ens: S.ens, near: S.near }; S.english = false; S.ens = false; S.near = Math.max(S.near, MEANING_NEAR);
+  const N = P.length, pages = new Map();
+  M.terms.forEach((t, ti) => {
+    let H = []; try { H = run(compile(t.q)); } catch (e) {}
+    t.n = H.length;
+    if (M.off.has(ti) || !H.length) return;
+    const wt = t.w * Math.log(1 + N / H.length);
+    H.forEach(h => {
+      let e = pages.get(h.p.i); if (!e) pages.set(h.p.i, e = { p: h.p, spans: [], got: [], score: 0, best: null, bw: 0 });
+      e.got.push(ti); e.score += wt; e.spans.push(...h.spans);
+      if (wt > e.bw) { e.bw = wt; e.best = h.spans[0]; }
+    });
+  });
+  Object.assign(S, keep);
+  const out = [...pages.values()];
+  out.forEach(e => { e.spans.sort((a, b) => a[0] - b[0]); e.spans = e.spans.filter((s, k, A) => !k || s[0] >= A[k - 1][1]); e.j = M.judged[e.p.i] || null; });
+  // read by Claude: about it first (3, 2, 1), then the unread by score, then those it found not about it
+  const rank = e => e.j ? (e.j[0] ? 10 - e.j[0] : 20) : 15;
+  return out.sort((a, b) => rank(a) - rank(b) || b.score - a.score || a.p.i - b.p.i);
+}
+function drawMeaning() {
+  const H = meaningRank(); S.hits = H; S.cur = -1; S.shown = 200;
+  S.flat = H.map(h => { let j = h.best ? h.spans.findIndex(s => s[0] <= h.best[0] && s[1] >= h.best[1]) : 0; if (j < 0) j = 0; return { h, sp: h.spans[j], j }; });
+  const chip = (t, ti) => { const on = !M.off.has(ti); return '<span class="chip ' + (on ? 'on' : 'off') + '" data-mterm="' + ti + '" title="' + esc((t.why ? t.why + ' · ' : '') + 'on ' + t.n + ' pages · weight ' + t.w + ' · click to ' + (on ? 'leave out' : 'put in')) + '">' + esc(t.q) + ' <span class="tiny muted">' + t.n + '</span></span>'; };
+  const unread = S.flat.filter(x => !x.h.j).length, read = S.flat.length - unread;
+  let h = '<div class="note"><b>' + esc(M.q) + '</b>, by meaning: Claude wrote these ' + M.terms.length + ' searches for the ways Kant speaks of it, and each page is ranked by how many it answers (a rare one counts more). <span class="muted">Click one to leave it out or put it back; hover for what it catches.</span>' +
+    '<div class="chips" style="margin-top:5px">' + M.terms.map(chip).join('') + '</div>' +
+    '<div class="tiny muted" style="margin-top:4px">Made by machine (Claude, on this Mac): a way in. The pages at the top are the likeliest, not certain; read them.</div></div>';
+  h += '<div class="sum"><b>' + H.length.toLocaleString('en') + '</b> page' + (H.length === 1 ? '' : 's') + (read ? ', ' + S.flat.filter(x => x.h.j && x.h.j[0] >= 2).length + ' of the ' + read + ' read by Claude speak of it' : '') +
+    (unread ? ' · <button class="btn sm" id="mjudge">Have Claude read the top ' + Math.min(30, unread) + (read ? ' not yet read' : '') + '</button> <span class="tiny muted">says which really speak of it, also without the word (a minute or two)</span>' : '') +
+    ' · <span class="lnk" style="cursor:pointer;color:var(--acc)" id="mback">the words as typed</span></div>';
+  if (!H.length) { $('#results').innerHTML = h + '<div class="empty">None of these searches finds a page in the chosen volumes and works.</div>'; return; }
+  h += '<div id="hitlist">' + hitRows(0, S.shown) + '</div>';
+  $('#results').innerHTML = h;
+}
+const JUDGED = ['Not about it', 'Loosely', 'Touches on it', 'About it'];
+function meaningRow(e) {
+  return '<div class="tiny" style="margin-top:3px">' + (e.j ? '<b style="color:' + (e.j[0] >= 2 ? 'var(--acc)' : 'var(--mute)') + '">' + JUDGED[e.j[0]] + ':</b> ' + esc(e.j[1]) + ' <span class="muted">(Claude)</span><br>' : '') +
+    '<span class="muted">has: ' + e.got.map(ti => esc(M.terms[ti].q)).join(' · ') + '</span></div>';
+}
+async function meaningJudge(btn) {
+  const q = M.q, todo = S.flat.filter(x => !x.h.j).slice(0, 30);
+  if (!todo.length) return;
+  btn.disabled = true; btn.textContent = 'Claude is reading ' + todo.length + ' pages…';
+  try {
+    const r = await fetch('/api/judge', post({ q, items: todo.map(x => ({ id: x.h.p.i, cite: citeFull(x.h.p), text: deOf(x.h.p).replace(/\s+/g, ' ') })) })), j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    if (M.q !== q) return;
+    Object.assign(M.judged, j.scores);
+    // a page Claude passed over is not offered again
+    todo.forEach(x => { if (!M.judged[x.h.p.i]) M.judged[x.h.p.i] = [1, 'no answer from Claude for this page']; });
+  } catch (e) { btn.disabled = false; btn.textContent = 'Try again'; return toast(e.message); }
+  if (S.meaning && S.q === q) drawMeaning();
+}
+function flatHits() {
+  let H = S.hits.slice();
+  if (S.sort === 'year') H.sort((a, b) => (WORKS[a.p.w]?.year || 9999) - (WORKS[b.p.w]?.year || 9999) || a.p.i - b.p.i);
+  if (S.sort === 'dense') H.sort((a, b) => b.spans.length - a.spans.length || a.p.i - b.p.i);
+  const F = []; H.forEach(h => h.spans.forEach((sp, j) => F.push({ h, sp, j })));
+  if (S.view === 'kwic' && S.kwsort !== 'aa') { const side = S.kwsort === 'left' ? 'l' : 'r'; F.forEach(x => x.key = kwicSide(x.h.p, x.sp)[side]); F.sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : a.h.p.i - b.h.p.i); }
+  return F;
+}
+function drawResults(C, ms) {
+  const H = S.hits, n = H.reduce((a, h) => a + h.spans.length, 0);
+  let h = '';
+  // English: what an English word was taken to mean
+  for (const e of C.info.en) {
+    if (e.offered) { h += '<div class="note"><b>' + esc(e.word) + '</b> is also a word in the texts, so it was searched as printed. <span class="lnk" style="cursor:pointer;color:var(--acc)" data-enforce="' + esc(e.word.toLowerCase()) + '">Search it as English instead</span>.</div>'; continue; }
+    const chip = x => { const on = x.rel ? S.enOn.has(x.id) : !S.enOff.has(x.id); return '<span class="chip ' + (on ? 'on' : 'off') + '" data-enx="' + esc(x.id) + '" data-rel="' + (x.rel ? 1 : 0) + '" title="' + (x.kind === 'la' ? 'Latin' : 'German') + ' · on ' + x.n + ' pages · click to ' + (on ? 'leave out' : 'include') + '">' + (x.kind === 'la' ? '<i>' + esc(x.form) + '</i>' : esc(x.form)) + '</span>'; };
+    const mainX = e.ex.filter(x => !x.rel), relX = e.ex.filter(x => x.rel);
+    h += '<div class="note"><b>' + esc(e.word) + '</b>, as English: searched as ' + (mainX.length ? 'any of these' : 'nothing yet: include one of the related terms') + ' <span class="muted">(click to leave one out or put it in)</span><div class="chips" style="margin-top:5px">' + mainX.map(chip).join('') + '</div>' +
+      (relX.length ? '<div class="small muted" style="margin-top:6px">Related terms, not searched unless you click them:</div><div class="chips" style="margin-top:3px">' + relX.map(chip).join('') + '</div>' : '') +
+      '<div class="tiny muted" style="margin-top:4px">From the glossaries (made by machine, usual renderings of Kant’s terms): a way in, not a translation of each passage.</div></div>';
+  }
+  h += ktCards(S.q, C.info);
+  h += lexCards(S.q, C.info);
+  if (C.info.syn) h += '<div class="note">In the English translations, <b>' + esc(C.info.syn.q) + '</b> was searched with its other renderings: ' + C.info.syn.syn.map(x => '<i>' + esc(x) + '</i>').join(', ') + '.</div>';
+  if (C.info.ctx) h += '<div class="note">In context: of <b>' + C.info.ctx.before.toLocaleString('en') + '</b> hits, the <b>' + n.toLocaleString('en') + '</b> with <b>' + esc(S.ctx) + '</b> ' + (S.cw ? 'within ' + S.cw + ' words' : 'on the same page') + ' (marked in blue).' +
+    (C.info.ctx.en.length ? ' <span class="muted">' + C.info.ctx.en.map(e => esc(e.word) + ' as ' + e.ex.filter(x => !x.rel).slice(0, 6).map(x => x.form).join(', ')).join('; ') + '</span>' : '') +
+    (C.info.ctx.unknown.length ? ' Not in the texts: ' + C.info.ctx.unknown.map(esc).join(', ') + '.' : '') + '</div>';
+  if (C.info.unknown.length && !n) h += '<div class="note">Not in AA ' + VLABEL + (S.loose ? '' : ' in this exact spelling') + ': ' + C.info.unknown.map(w => '<b>' + esc(w) + '</b>').join(', ') + '. Try a * (<code>' + esc(C.info.unknown[0]) + '*</code>)' + (S.english ? '' : ', or switch on English searches') + '.</div>';
+  if (!n) {
+    if (S.ctx) h += ctxBar();
+    $('#results').innerHTML = h + '<div class="empty">No passage in the chosen volumes and works has it' + (S.ctx ? ' in that context' : '') + '.' + (S.works.size || S.vols.size < VOLS.length ? ' <span class="lnk" style="cursor:pointer;color:var(--acc)" id="widen">Search all of AA ' + VLABEL + '</span>.' : '') + '</div>' + meaningOffer();
+    // nothing has the words: look for the idea instead, when Claude can be asked and the question is plain words
+    if (SERVED && !S.ctx && /^[\p{L}' -]+$/u.test(S.q) && S.q.length > 2) meaningSearch(S.q);
+    return;
+  }
+  const works = new Map(); H.forEach(r => works.set(r.p.w, (works.get(r.p.w) || 0) + r.spans.length));
+  h += '<div class="sum"><b>' + n.toLocaleString('en') + '</b> hit' + (n > 1 ? 's' : '') + ' on <b>' + H.length.toLocaleString('en') + '</b> page' + (H.length > 1 ? 's' : '') + ' in <b>' + works.size + '</b> work' + (works.size > 1 ? 's' : '') + ' <span class="tiny">(' + ms + ' ms)</span> · <span class="lnk" style="cursor:pointer;color:var(--acc)" id="saveall">save all to notebook</span> · <span class="lnk" style="cursor:pointer;color:var(--acc)" id="export">download as text</span> · <span class="lnk" style="cursor:pointer;color:var(--acc)" id="exportcsv" title="One row per hit: reference, A/B, work, date, kind of source, the words before, the hit, the words after, a link back here: for coding passages in a spreadsheet">spreadsheet (CSV)</span></div>';
+  h += meaningOffer();
+  h += ctxBar();
+  h += firstLast(H);
+  h += distribution(works);
+  h += collocates();
+  S.flat = flatHits();
+  h += '<div id="hitlist">' + hitRows(0, S.shown) + '</div>';
+  $('#results').innerHTML = h;
+}
+function distribution(works) {
+  const rows = [...works.entries()].sort((a, b) => S.sort === 'year' ? (WORKS[a[0]]?.year || 0) - (WORKS[b[0]]?.year || 0) : (a[0] < 0) - (b[0] < 0) || b[1] - a[1]);
+  const max = Math.max(...rows.map(r => r[1]));
+  let h = '<details' + (rows.length > 1 && S.view !== 'kwic' ? ' open' : '') + '><summary class="small muted" style="cursor:pointer;margin-bottom:6px">Where: hits per work, and per 10,000 words of the work</summary><div class="dist">';
+  for (const [k, c] of rows.slice(0, 40)) {
+    const W = WORKS[k], rate = W && W.words ? (c / W.words * 1e4) : null;
+    h += '<div class="nm" data-onlywork="' + k + '" title="' + esc(W ? W.title + ' (' + W.year + ')' : 'Front matter and editors’ notes') + ' — click to search only this work">' + esc(W ? W.short : 'Editors’ notes, front matter') + ' <span class="muted">' + (W ? W.year : '') + '</span></div>' +
+      '<div><div class="bar" style="width:' + Math.max(2, c / max * 100) + '%"></div></div><div class="n">' + c + (rate != null ? ' <span class="tiny">' + rate.toFixed(1) + '</span>' : '') + '</div>';
+  }
+  return h + '</div>' + (rows.length > 40 ? '<div class="tiny muted">and ' + (rows.length - 40) + ' more</div>' : '') + yearChart(works) + '</details>';
+}
+function yearChart(works) {
+  const by = new Map(), wy = new Map();
+  WORKS.forEach((W, k) => wy.set(W.year, (wy.get(W.year) || 0) + W.words));
+  works.forEach((c, k) => { if (k >= 0) by.set(WORKS[k].year, (by.get(WORKS[k].year) || 0) + c); });
+  if (by.size < 2) return '';
+  const Y0 = 1747, Y1 = 1803, w = 560, hgt = 90, bw = w / (Y1 - Y0 + 1);
+  const rates = [...by.entries()].map(([y, c]) => [y, c / (wy.get(y) || 1) * 1e4]);
+  const mx = Math.max(...rates.map(r => r[1]));
+  let s = '<div class="small muted" style="margin:6px 0 2px">Over Kant’s career: hits per 10,000 words published that year</div><svg viewBox="0 0 ' + w + ' ' + (hgt + 18) + '" style="width:100%;max-width:640px">';
+  for (const [y, r] of rates) { const bh = Math.max(2, r / mx * hgt); s += '<rect x="' + ((y - Y0) * bw + 1) + '" y="' + (hgt - bh) + '" width="' + Math.max(2, bw - 2) + '" height="' + bh + '" fill="#8b5e3c" opacity=".85"><title>' + y + ': ' + by.get(y) + ' hits, ' + r.toFixed(1) + ' per 10,000 words</title></rect>'; }
+  [1750, 1760, 1770, 1781, 1790, 1800].forEach(y => s += '<text x="' + ((y - Y0) * bw) + '" y="' + (hgt + 14) + '">' + y + '</text>');
+  s += '<line x1="' + ((1781 - Y0) * bw) + '" x2="' + ((1781 - Y0) * bw) + '" y1="0" y2="' + hgt + '" stroke="#5c3d1e" stroke-dasharray="3 3"><title>1781: Critique of Pure Reason</title></line>';
+  return s + '</svg>';
+}
+function collocates() {
+  const cnt = new Map(); let seen = 0;
+  const qk = new Set((S.q.match(/[A-Za-zÄÖÜäöüß]+/g) || []).map(w => fold(lowerKey(w))));
+  for (const r of S.hits) {
+    const T = toks(r.p);
+    for (const sp of r.spans) {
+      if (++seen > 3000) break;
+      let i = T.findIndex(t => t.s >= sp[0]); if (i < 0) continue;
+      let j = i; while (j < T.length && T[j].e <= sp[1]) j++;
+      for (let k = Math.max(0, i - 6); k < Math.min(T.length, j + 6); k++) {
+        if (k >= i && k < j) continue; const t = T[k];
+        if (t.l.length < 4 || STOP.has(t.l) || qk.has(t.k)) continue;
+        cnt.set(t.l, (cnt.get(t.l) || 0) + 1);
+      }
+    }
+  }
+  const top = [...cnt.entries()].filter(e => e[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 28);
+  if (top.length < 4) return '';
+  return '<details><summary class="small muted" style="cursor:pointer;margin:4px 0 6px">Words most often near it (click to narrow the search)</summary><div class="chips" style="margin-bottom:10px">' +
+    top.map(([w, c]) => '<span class="chip" data-narrow="' + esc(w) + '" title="' + esc(gloss(w) || '') + '">' + esc(w) + ' <span class="muted">' + c + '</span></span>').join('') + '</div></details>';
+}
+/* the first and the last time the words occur, in what Kant published and in anything of his own (not the textbooks,
+   letters to him or the editors); notes are dated by Adickes' phases, so their dates are rough. Only what is searched */
+function firstLast(H) {
+  if (!window.KTL || !window.KEV || H.length < 2) return '';
+  const pub = [], any = [];
+  for (const h of H) {
+    const p = h.p; if (isPred(p) || p.w < 0) continue;
+    const pos = h.spans[0] ? h.spans[0][0] : 0, st = KEV.status(p, pos);
+    if (!st || ['textbook', 'app', 'letterTo', 'pred'].includes(st.k)) continue;
+    const dt = KTL.dateAt(p, pos); if (!dt || !dt.from) continue;
+    const x = { p, dt, st }; any.push(x); if (st.k === 'pub') pub.push(x);
+  }
+  if (!any.length) return '';
+  const lab = dt => dt.from === dt.to ? String(dt.from) : 'ca. ' + dt.from + '–' + dt.to;
+  const one = x => '<span class="lnk" data-fl="' + x.p.i + '" style="cursor:pointer;color:var(--acc)" title="' + esc(x.dt.basis || '') + '">' + lab(x.dt) + ', ' + esc(ref(x.p)) + (abOf(x.p) ? ' (' + esc(abOf(x.p)) + ')' : '') + '</span> <span class="muted">' + esc(WORKS[x.p.w] ? WORKS[x.p.w].short : '') + '</span>';
+  const ends = L => [L.reduce((a, b) => b.dt.from < a.dt.from || b.dt.from === a.dt.from && b.dt.to < a.dt.to ? b : a), L.reduce((a, b) => b.dt.to > a.dt.to || b.dt.to === a.dt.to && b.dt.from > a.dt.from ? b : a)];
+  let h = '<div class="small" style="margin:4px 0 6px">';
+  if (pub.length) { const [a, b] = ends(pub); h += '<b>First and last in print:</b> ' + one(a) + (b !== a ? ' → ' + one(b) : ''); }
+  const [a2, b2] = ends(any);
+  if (!pub.length || a2.st.k !== 'pub' || b2.st.k !== 'pub') h += (pub.length ? '<br>' : '') + '<b>In anything of his:</b> ' + one(a2) + ' <span class="tiny muted">' + esc(a2.st.lab) + '</span>' + (b2 !== a2 ? ' → ' + one(b2) + ' <span class="tiny muted">' + esc(b2.st.lab) + '</span>' : '');
+  return h + ' <span class="tiny muted">(in what is searched; a note’s date is its handwriting phase, a transcript’s the year of the course)</span></div>';
+}
+/* every hit as a row of a spreadsheet */
+function csvOut() {
+  const q = x => '"' + String(x == null ? '' : x).replace(/\s+/g, ' ').replace(/"/g, '""') + '"';
+  const rows = [['reference', 'A/B', 'work', 'date', 'basis of the date', 'kind of source', 'before', 'hit', 'after', 'link'].map(q).join(',')];
+  const base = location.origin + location.pathname;
+  for (const x of S.flat) {
+    const p = x.h.p, t = textOf(p), a = x.sp[0], b = x.sp[1];
+    const st = window.KEV ? KEV.status(p, a) : null, dt = window.KTL ? KTL.dateAt(p, a) : null;
+    rows.push([ref(p), abOf(p), WORKS[p.w] ? WORKS[p.w].short : (isPred(p) ? '' : 'editors’ notes'), dt ? (dt.from === dt.to ? dt.from : dt.from + '–' + dt.to) : '', dt ? dt.basis : '', st ? st.lab : '',
+      t.slice(Math.max(0, a - 160), a), t.slice(a, b), t.slice(b, b + 160), base + '#q=' + encodeURIComponent(S.q) + '&at=' + p.v + ':' + (p.pg ?? 'pdf' + p.pdf)].map(q).join(','));
+  }
+  return '\ufeff' + rows.join('\r\n') + '\r\n';
+}
+function hitRows(a, b) {
+  if (S.view === 'kwic' && !S.meaning) return kwicRows(a, b);
+  let h = '', lastW = null;
+  const F = S.flat.slice(a, b);
+  F.forEach((x, n) => {
+    const p = x.h.p, k = a + n;
+    if (S.sort === 'work' && !S.meaning && p.w !== lastW) { const W = WORKS[p.w]; h += '<div class="groupH"><span>' + esc(W ? W.title + ' (' + W.year + ')' : 'Editors’ notes, front matter') + '</span></div>'; lastW = p.w; }
+    h += '<div class="hit' + (k === S.cur ? ' cur' : '') + '" data-hit="' + k + '"><div class="c"><b>' + esc(ref(p)) + (abOf(p) ? ' · ' + abOf(p) : '') + '</b><span>' + esc(WORKS[p.w] ? WORKS[p.w].short + ' (' + WORKS[p.w].year + ')' : 'front/back matter') + '</span>' +
+      (S.clean && p.c ? '<span class="tiny">clean text</span>' : '') + '<span style="margin-left:auto" class="tiny"><span class="lnk" data-savehit="' + k + '" title="Save to notebook" style="cursor:pointer">☆ save</span></span></div><div class="k">' + snippet(p, x.sp, 0, x.h.cx) + '</div>' + (S.meaning && x.h.got ? meaningRow(x.h) : '') + '</div>';
+  });
+  if (b < S.flat.length) h += '<div style="padding:10px"><button class="btn" id="more">Show more (' + (S.flat.length - b).toLocaleString('en') + ' left)</button></div>';
+  return h;
+}
+function welcome() {
+  const ex = [['Urtheil*', 'every form of Urtheil'], ['impossible', 'English: unmöglich, impossibile, …'], ['"Ding an sich"', 'a phrase'], ['Freiheit Causalität', 'two words near each other'], ['Zweckmäßigkeit -Natur', 'without a word'], ['a priori', 'Latin'], ['judgment of taste', 'English phrase, word by word'], ['inner possibility', 'a Kant term: its German and Latin in all forms'], ['AA 4:421', 'open a page'], ['B 75', 'the Critique, by A or B page']];
+  return '<div style="max-width:720px"><h2>Search Kant’s works, AA ' + VLABEL + (PRED.length ? ', and his predecessors' : '') + '</h2><p class="muted">' + WORKS.length + ' works and lecture transcripts, 1747–1803, from the Nova dilucidatio to the Pädagogik' + (VOLS.some(v => v > 9) ? ' and the lectures on logic' : '') + ': about ' + Math.round(P.reduce((a, p) => a + (p.n || 0), 0) / 1e6 * 10) / 10 + ' million words, with Academy page numbers. Search in German or Latin as Kant wrote, or in English.</p>' +
+    '<div class="chips" style="gap:6px">' + ex.map(([q, d]) => '<span class="chip" data-ask="' + esc(q) + '" title="' + esc(d) + '"><b>' + esc(q) + '</b> <span class="muted">' + esc(d) + '</span></span>').join('') +
+    '<span class="chip" data-meaning="mathematical certainty" title="Search by meaning: the ways Kant writes of it, also without the word"><b>mathematical certainty</b> <span class="muted">by meaning, also without the word</span></span></div>' +
+    '<p class="small muted" style="margin-top:16px">Click a result to read the page; click any word there for its English; select a passage to translate it or save it. <span class="kbd">/</span> search · <span class="kbd">j</span> <span class="kbd">k</span> next and previous hit · <span class="kbd">[</span> <span class="kbd">]</span> turn pages.</p></div>';
+}
+
+
+/* ═══ the predecessors: connections and Compare ═══ */
+const PLINKS = window.PRED_LINKS || {}, PTRAD = window.PRED_TRAD || [];
+const KIND = { refl: ['AA filing', 'The Academy edition files a Reflexion on this page under this §'], camb: ['concordance after Young 1992', "Meier § ↔ page concordance after Michael Young (trans. and ed.), Immanuel Kant, Lectures on Logic (Cambridge: Cambridge University Press, 1992), Appendices C–D, as compiled by Nik Land (Kant Lab)."], trad: ['tradition note', 'The Kant Lab’s hand-made notes on the tradition behind Meier’s §§'] };
+let PREV = null;   // predecessor § → the Kant pages linked to it
+function predRev() {
+  if (PREV) return PREV; PREV = new Map();
+  for (const [key, ls] of Object.entries(PLINKS)) for (const [pv, a, b, kind] of ls) for (let n = a; n <= b; n++) {
+    const k = pv + ':' + n; if (!PREV.has(k)) PREV.set(k, []); PREV.get(k).push([key, kind]);
+  }
+  return PREV;
+}
+const unitsOf = (v, a, b) => P.filter(q => q.v === v && q.pg >= a && q.pg <= b);
+function connItem(q, tag, title) {
+  const t = (S.showEn && q.e ? q.e : q.t).replace(/\s+/g, ' ');
+  return '<div class="cn" data-copen="' + q.i + '"><b>' + esc(ref(q)) + '</b> <span class="muted tiny">' + esc(WORKS[q.w] ? WORKS[q.w].short : '') + '</span>' + (tag ? ' <span class="ctag" title="' + esc(title || '') + '">' + esc(tag) + '</span>' : '') +
+    '<div class="small">' + esc(t.slice(0, 230)) + (t.length > 230 ? '…' : '') + '</div></div>';
+}
+function connHtml(p) {
+  let h = '';
+  if (!isPred(p)) {
+    const ls = PLINKS[p.v + ':' + p.pg] || [];
+    const seen = new Set(), items = [];
+    for (const [pv, a, b, kind] of ls) for (const q of unitsOf(pv, a, Math.min(b, a + 11))) if (!seen.has(q.i)) { seen.add(q.i); items.push([q, kind]); }
+    if (items.length) h += '<div class="csec"><div class="lab">STATED CONNECTIONS · ' + items.length + '</div>' + items.slice(0, 14).map(([q, k]) => connItem(q, KIND[k][0], KIND[k][1])).join('') + (items.length > 14 ? '<div class="tiny muted">… and ' + (items.length - 14) + ' more §§</div>' : '') + '</div>';
+  } else {
+    const rv = (predRev().get(p.v + ':' + p.pg) || []);
+    const byKey = new Map(); rv.forEach(([key, kind]) => { if (!byKey.has(key)) byKey.set(key, kind); });
+    const pages = [...byKey].map(([key, kind]) => { const [v, pg] = key.split(':').map(Number); return [pageOf(v, pg), kind]; }).filter(x => x[0]).sort((x, y) => x[0].i - y[0].i);
+    if (pages.length) h += '<div class="csec"><div class="lab">KANT ON THIS § · ' + pages.length + ' pages</div>' + pages.slice(0, 12).map(([q, k]) => connItem(q, KIND[k][0], KIND[k][1])).join('') + (pages.length > 12 ? '<div class="tiny muted">… and ' + (pages.length - 12) + ' more pages: ' + pages.slice(12).map(([q]) => '<span class="lnk" data-copen="' + q.i + '">' + esc(ref(q)) + '</span>').join(', ') + '</div>' : '') + '</div>';
+    const tr = PTRAD.filter(t => (t[0] === p.v && t[1] === p.pg) || (t[2] === p.v && t[3] <= p.pg && p.pg <= t[4]));
+    if (tr.length) h += '<div class="csec"><div class="lab">THE TRADITION</div>' + tr.map(t => {
+      const other = t[0] === p.v && t[1] === p.pg ? unitsOf(t[2], t[3], t[4])[0] : pageOf(t[0], t[1]);
+      return '<div class="cn"' + (other ? ' data-copen="' + other.i + '"' : '') + '><b>' + esc(t[0] === p.v && t[1] === p.pg ? t[6] : 'Meier § ' + t[1]) + '</b> <span class="ctag">' + esc(t[7]) + '</span><div class="small">' + esc(t[8]) + '</div></div>';
+    }).join('') + '<div class="tiny muted">' + esc(KIND.trad[1]) + '</div></div>';
+  }
+  h += '<div class="csec"><div class="lab">SIMILAR WORDING</div><div id="simbox"><button class="btn sm" data-sim="' + p.i + '" title="Compares the English of this passage with every other author’s, rare words counting most">Find the closest passages in ' + (isPred(p) ? 'Kant and the other predecessors' : 'the predecessors') + '</button></div></div>';
+  return '<div class="conn"><div class="lab" style="margin-bottom:4px">CONNECTIONS</div>' + h + '</div>';
+}
+/* passages by other authors that share this one's rare English words; found by machine, not checked */
+let ENDF = null;
+function simFor(p, per) {
+  if (!p.e) return null;
+  if (!ENDF) { ENDF = new Map(); for (const q of P) { if (!q.e) continue; const seen = new Set(); TOKRE.lastIndex = 0; let m; while ((m = TOKRE.exec(q.e))) { const k = m[0].toLowerCase(); if (k.length < 4 || seen.has(k)) continue; seen.add(k); let a = ENDF.get(k); if (!a) ENDF.set(k, a = []); a.push(q.i); } } }
+  const N = P.length, mine = new Map(); TOKRE.lastIndex = 0; let m;
+  while ((m = TOKRE.exec(p.e))) { const k = m[0].toLowerCase(); if (k.length >= 4 && !ENSTOP.has(k)) mine.set(k, (mine.get(k) || 0) + 1); }
+  const keys = [...mine.keys()].filter(k => (ENDF.get(k) || []).length > 1 && (ENDF.get(k) || []).length < N / 20)
+    .sort((a, b) => ENDF.get(a).length - ENDF.get(b).length).slice(0, 40);
+  const me = authorOf(p), score = new Map();
+  for (const k of keys) { const ps = ENDF.get(k), idf = Math.log(N / ps.length); for (const i of ps) { const q = P[i]; if (i === p.i || authorOf(q) === me && (isPred(p) || !isPred(q))) continue; score.set(i, (score.get(i) || 0) + idf); } }
+  const by = new Map();
+  for (const [i, sc] of score) { const q = P[i], a = authorOf(q), x = sc / Math.sqrt(30 + q.e.length / 7); if (!by.has(a)) by.set(a, []); by.get(a).push([q, x]); }
+  for (const [a, xs] of by) by.set(a, xs.sort((x, y) => y[1] - x[1]).slice(0, per));
+  return { keys, by };
+}
+const ENSTOP = new Set('that this which with from have there their they them then than what when where will would should could been being were into also only such these those other more most much many some very upon because therefore through itself himself whether either neither each must shall same thus hence however since even about after before under over between without within against among while still though thing things something nothing anything every'.split(' '));
+function simHtml(p) {
+  const r = simFor(p, 4);
+  if (!r) return '<span class="muted small">This passage has no English yet, so its wording can’t be compared across languages. It will once its translation has run.</span>';
+  if (!r.by.size) return '<span class="muted small">No close passage found.</span>';
+  const order = ['Kant'].concat(AUTHORS);
+  return order.filter(a => r.by.has(a)).map(a => '<div class="tiny muted" style="margin-top:6px">' + esc(a.toUpperCase()) + '</div>' + r.by.get(a).map(([q, x]) => connItem(q, x.toFixed(2), 'similarity of wording in the English: shared rare words, weighted by rarity')).join('')).join('') +
+    '<div class="tiny muted" style="margin-top:6px">Found by machine from the shared rare words of the English translations (' + esc(r.keys.slice(0, 8).join(', ')) + ' …), not checked by hand.</div>';
+}
+/* Compare: one question put to every author at once */
+function drawCompare() {
+  const q = S.cmpq != null ? S.cmpq : S.q;
+  let h = '<div style="max-width:1200px"><h2>Compare Kant with his predecessors</h2><form id="cmpform" style="display:flex;gap:6px;margin:6px 0 4px"><input id="cmpq" value="' + esc(q || '') + '" placeholder="a word or concept, in any language: possibility · Möglichkeit · possibile · &quot;principle of contradiction&quot;" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:15px"><button class="btn" type="submit">Compare</button></form>' +
+    '<p class="small muted">Puts the question to Kant and to each predecessor at once, in the original German, Latin or French and in the English translations, and shows where each says the most about it. Click a passage to read it, with its connections.</p>';
+  if (!q) { $('#v-compare').innerHTML = h + '<div class="chips" style="gap:6px">' + ['possibility', 'principle of contradiction', 'sufficient reason', 'existence', 'negative nothing', 'clear and distinct', 'substance', 'freedom', 'perfection', 'representation'].map(x => '<span class="chip" data-cmp="' + esc(x) + '"><b>' + esc(x) + '</b></span>').join('') + '</div></div>'; return; }
+  const save = { vols: S.vols, works: S.works, ens: S.ens, ctx: S.ctx };
+  S.vols = new Set(VOLS); S.works = new Set(); S.ctx = '';
+  let C, got = new Map();
+  try {
+    S.ens = false; C = compile(q); for (const r of run(C, { all: true })) got.set(r.p.i, { p: r.p, sp: r.spans, en: false });
+    S.ens = true; const Ce = compile(q); for (const r of run(Ce, { all: true })) if (!got.has(r.p.i)) got.set(r.p.i, { p: r.p, sp: r.spans, en: true });
+  } finally { S.vols = save.vols; S.works = save.works; S.ens = save.ens; S.ctx = save.ctx; }
+  const by = new Map(['Kant'].concat(AUTHORS).map(a => [a, []]));
+  for (const x of got.values()) { const len = (x.en ? x.p.e : x.p.t || '').length || 1; x.d = x.sp.length / Math.sqrt(200 + len); by.get(authorOf(x.p)).push(x); }
+  h += (window.KANT_TERMS && C ? ktCards(q, C.info) : '');
+  h += '<div class="cmpgrid">' + [...by].map(([a, xs]) => {
+    xs.sort((x, y) => y.d - x.d);
+    const nT = a === 'Kant' ? '' : ' <span class="tiny muted">' + PRED.filter(c => c.author === a).map(c => c.abbr).join(' · ') + '</span>';
+    return '<div class="cmpcol"><div class="cmph"><b>' + esc(a) + '</b> <span class="muted small">' + xs.length.toLocaleString('en') + (a === 'Kant' ? ' pages' : ' §§') + '</span>' + nT + '</div>' +
+      (xs.length ? xs.slice(0, 6).map(x => { const se = S.ens; S.ens = x.en; const sn = snippet(x.p, x.sp[0] || [0, 0], 120); S.ens = se;
+        return '<div class="cn" data-copen="' + x.p.i + '"><b>' + esc(ref(x.p)) + '</b> <span class="muted tiny">' + esc(WORKS[x.p.w] ? WORKS[x.p.w].short : '') + (x.en ? ' · in the English' : '') + '</span><div class="small">' + sn + '</div></div>'; }).join('') +
+        (xs.length > 6 ? '<div class="tiny"><span class="lnk" data-cmpall="' + esc(a) + '" style="cursor:pointer;color:var(--acc)">all ' + xs.length + ' in Search</span></div>' : '')
+      : '<div class="muted small">Nothing found' + (a !== 'Kant' && !PRED.some(c => c.author === a && c.en_n) ? ' — this author has no English yet, so try the ' + (PRED.find(c => c.author === a) || {}).lang + ' word' : '') + '.</div>') + '</div>';
+  }).join('') + '</div></div>';
+  $('#v-compare').innerHTML = h;
+}
+
+/* ═══ reader ═══ */
+function openPage(p, hl) {
+  S.at = { v: p.v, pg: p.pg, pdf: p.pdf }; S.readerEn = null;
+  $('#main').classList.remove('noreader'); $('#main').classList.add('reading');
+  const W = WORKS[p.w];
+  const spans = hl || (S.q ? (run(compile(S.q), { all: true }).find(r => r.p.i === p.i) || { spans: [] }).spans : []);
+  const raw = S.rawOcr && p.fx && !S.ens, s = raw ? rawOf(p) : textOf(p);
+  let body = '', at = 0, k = 0;
+  for (const sp of (raw ? [] : spans)) { body += escFx(p, s, at, sp[0]) + '<mark data-m="' + (k++) + '">' + escFx(p, s, sp[0], sp[1]) + '</mark>'; at = sp[1]; }
+  body += escFx(p, s, at, s.length);
+  const enHtml = S.ens ? body : esc(p.e || '');
+  if (S.ens) body = esc(deOf(p));
+  const hasClean = !!p.c;
+  $('#reader').innerHTML = '<div class="rhead"><div class="t">' + esc(isPred(p) ? PREDV.get(p.v).author + ', ' + (p.lab || labShort(p)) : ref(p)) + (abOf(p) ? ' <span title="The Critique’s original pages on this AA page (matched by machine; within a page or so)">· ' + abOf(p) + '</span>' : '') + (p.pdf && !isPred(p) ? ' <span class="muted small">· PDF page ' + p.pdf + '</span>' : '') + '</div>' +
+    '<div class="small">' + (W ? esc(W.title) + ' <span class="muted">(' + W.year + ') · ' + esc(W.en) + '</span>' : '<span class="muted">Front matter or the editors’ notes</span>') + '</div>' +
+    '<div class="tools"><button class="btn sm" data-r="prev" title="Previous page ( [ )">◀</button><button class="btn sm" data-r="next" title="Next page ( ] )">▶</button>' +
+    '<input id="goto" placeholder="go to 5:30" style="width:86px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px">' +
+    (isPred(p) ? (scanURL(p) ? '<a class="btn sm" href="' + scanURL(p) + '" target="_blank" rel="noopener" title="The printed page, at the Internet Archive">Scan</a>' : '') : p.pdf && scanURL(p) ? '<a class="btn sm" href="' + scanURL(p) + '" target="_blank" rel="noopener" title="The printed page in the scan">Scan</a>' : '') +
+    (hasClean ? '<button class="btn sm" data-r="clean" aria-pressed="' + S.clean + '" title="' + esc(CLEAN_SRC[p.cs] || '') + '">Clean text</button>' : '') +
+    '<button class="btn sm" data-r="tr" data-style="guyer" title="Machine translation in the manner of Guyer and Wood">English · Guyer–Wood</button><button class="btn sm" data-r="tr" data-style="kemp" title="Machine translation in the manner of Kemp Smith">English · Kemp Smith</button>' +
+    '<button class="btn sm" data-r="showen" aria-pressed="' + S.showEn + '" title="Show the English of this page">English</button><button class="btn sm" data-r="par" aria-pressed="' + !!S.par + '" title="Read the German and the English side by side, the reader across the whole window (Esc to go back)">⇆ Side by side</button><button class="btn sm" data-r="save">☆ Save</button><button class="btn sm" data-r="cite">Cite</button><button class="btn sm togg" data-r="close">✕</button></div>' +
+    (S.clean && hasClean ? '<div class="tiny muted" style="margin-top:4px">Clean text: ' + esc(CLEAN_SRC[p.cs]) + (p.est ? ' · page start estimated' : '') + '. Its wording can differ slightly from the AA; quote from the scan text.</div>' : '') +
+    (isPred(p) ? '<div class="tiny muted" style="margin-top:4px">' + esc(PREDV.get(p.v).ed) + (PREDV.get(p.v).ocr ? ' · read from the scan by OCR on this Mac: the odd letter may be wrong, and a § can be cut at a misread number.' : PREDV.get(p.v).src ? ' · ' + esc(PREDV.get(p.v).src) : '') + '</div>' : '') +
+    (p.fx && p.fx.length && !S.ens ? '<div class="tiny muted" style="margin-top:4px">' + (raw ? 'As the OCR read it, before ' + p.fx.length + ' word' + (p.fx.length > 1 ? 's were' : ' was') + ' corrected.' : p.fx.length + ' misread word' + (p.fx.length > 1 ? 's' : '') + ' corrected by machine (<span class="ocrfx">dotted</span>: point at one for what the OCR read; a correction can be wrong, the scan decides).') + ' <span class="lnk" data-r="rawocr" style="cursor:pointer;color:var(--acc)">' + (raw ? 'Show the corrections' : 'Show it as the OCR read it') + '</span></div>' : '') +
+    ([1, 2, 5, 9].includes(p.v) ? (S.clean && hasClean ? '' : '<div class="tiny muted" style="margin-top:4px">Read from the Fraktur scan by OCR; the odd letter may be wrong.' + (hasClean ? ' Switch on “Clean text” for an error-free edition text.' : '') + '</div>') : '') +
+    '</div><div id="enbox"></div>' + (S.par && p.e && !(p.es === 'orig') ? (() => { const sv = S.showEn; S.showEn = true; const e = enPage(p, enHtml); S.showEn = sv;
+      return '<div class="rpar"><div><div class="rcol">' + (isPred(p) ? 'Original' : 'German') + '</div><div class="rbody" id="rbody">' + body + '</div></div><div><div class="rcol">English</div>' + e + '</div></div>'; })()
+      : enPage(p, enHtml) + '<div class="rbody" id="rbody">' + body + '</div>') + connHtml(p);
+  const m = $(S.ens ? '#enpage mark' : '#rbody mark'); if (m) { m.classList.add('cur'); m.scrollIntoView({ block: 'center' }); } else $('#reader').scrollTop = 0;
+  toHash();
+}
+/* the English of the page: a published translation cut to the page, or the machine translation */
+function enPage(p, html) {
+  if (!S.showEn && !S.ens) return '';
+  if (p.e && p.es === 'orig' && !S.ens) return '';          // the author wrote in English: the box would only repeat the text
+  if (!p.e) return '<div class="en" id="enpage"><div class="lab">English</div><span class="muted small">No English for this page yet' + (SERVED ? ': use the English buttons above to translate it now.' : '.') + '</span></div>';
+  const id = p.es.replace(/~$/, ''), mt = id === 'mt' || id === 'lp';
+  const it = x => x.replace(/\*([^*\n]+)\*/g, '<i>$1</i>');
+  const [en, notes] = html.split(/\n*={3}NOTES={3}\n*/);
+  const pred = isPred(p), orig = id === 'orig';
+  const lab = orig ? 'The text itself, in the author’s English' : pred && !mt ? 'English · published translation · ' + esc(EN_SRC[id] || id) + ' · paired with the original by paragraph or item' : mt ? 'English · machine translation (Guyer–Wood principles)' + (id === 'lp' ? ', from the Kant Lab Logic Portal' : '') + ' · check it against the German'
+    : 'English · published translation · ' + esc(EN_SRC[id] || id) + (p.es.endsWith('~') ? ' · page break estimated' : '');
+  return '<div class="en' + (mt ? '' : ' pub') + '" id="enpage"><div class="lab">' + lab + '</div>' + it(en.trim()) +
+    (notes ? '<details style="margin-top:8px"><summary class="small muted" style="cursor:pointer">Translator’s notes</summary><div class="small" style="white-space:pre-wrap">' + it(notes.trim()) + '</div></details>' : '') +
+    (mt || pred ? '' : '<div class="tiny muted" style="margin-top:6px">The old translation’s wording and terms differ from today’s (e.g. Meiklejohn’s “conception” for Begriff). Where a page begins is matched by machine.</div>') + '</div>';
+}
+function turn(d) { if (!S.at) return; const p = P.find(q => q.v === S.at.v && q.pdf === S.at.pdf); const q = p && P[p.i + d]; if (q) openPage(q); }
+async function translate(text, style, cite, box) {
+  box = box || $('#enbox');
+  const label = style === 'kemp' ? 'Kemp Smith' : 'Guyer–Wood';
+  const lab = '<div class="lab">English · machine translation in the manner of ' + label + ' · not the translators’ work; check it against the German</div>';
+  if (!SERVED) { box.innerHTML = '<div class="en">' + lab + 'Translation needs the little local server. Close this tab and open the app with <b>Open Jesus Kant Works Finder.command</b> (in the kant-corpus folder); everything else works as it is.</div>'; return; }
+  box.innerHTML = '<div class="en">' + lab + '<span class="muted">Translating… (about 10–40 seconds; each passage is translated once and kept)</span></div>';
+  try {
+    const r = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, style, cite }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    const it = x => esc(x).replace(/\*([^*\n]+)\*/g, '<i>$1</i>');
+    const [en, notes] = j.english.split(/\n*={3}NOTES={3}\n*/);
+    box.innerHTML = '<div class="en">' + lab + it(en.trim()) + (notes ? '<details style="margin-top:8px"><summary class="small muted" style="cursor:pointer">Translator’s notes</summary><div class="small" style="white-space:pre-wrap">' + it(notes.trim()) + '</div></details>' : '') + '<div class="tiny muted" style="margin-top:6px">' + esc(cite) + (j.cached ? ' · from your saved translations' : '') + '</div></div>';
+  } catch (e) { box.innerHTML = '<div class="en">' + lab + '<span style="color:var(--warn)">' + esc(e.message) + '</span></div>'; }
+}
+const curPage = () => S.at && P.find(q => q.v === S.at.v && q.pdf === S.at.pdf);
+
+/* ═══ words: gloss popup ═══ */
+function gloss(w) {
+  const l = w.toLowerCase(); if (GLOSS[l]) return GLOSS[l];
+  const f = fold(l); if (!gloss.F) { gloss.F = new Map(); for (const [k, v] of Object.entries(GLOSS)) gloss.F.set(fold(k.toLowerCase()), v); }
+  return gloss.F.get(f) || '';
+}
+function lexFor(w) {
+  const l = w.toLowerCase(); if (!LEX.length) return null;
+  if (!lexFor.M) { lexFor.M = new Map(); for (const L of LEX) [L.la].concat(L.forms || []).forEach(f => { f = f.toLowerCase(); if (!lexFor.M.has(f)) lexFor.M.set(f, L); }); }
+  return lexFor.M.get(l) || null;
+}
+function showPop(word, x, y, ctx) {
+  const g = gloss(word), L = lexFor(word);
+  const pair = ctx ? lexFor(ctx) : null;
+  const E = pair || L;
+  let h = '<div class="w">' + esc(word) + '</div>' + (g ? '<div class="g">' + esc(g) + '</div>' : (E ? '' : '<div class="g muted">No gloss for this form yet.</div>'));
+  if (E) h += '<div class="card" style="margin:6px 0 0;padding:7px 9px"><div><i><b>' + esc(E.la) + '</b></i> — ' + esc((E.en || []).join('; ')) + '</div>' + (E.de && E.de.length ? '<div class="small"><span class="muted">German:</span> ' + esc(E.de.join('; ')) + '</div>' : '') + '<div class="small" style="margin-top:3px">' + esc(E.def || '') + '</div></div>';
+  h += '<div class="acts"><button class="btn sm" data-ask="' + esc(word) + '">Search “' + esc(word) + '”</button>' + (word.length > 5 ? '<button class="btn sm" data-ask="' + esc(word.slice(0, Math.max(4, word.length - 2))) + '*">all forms</button>' : '') + '<button class="btn sm" data-narrow="' + esc(word) + '">add to search</button>' + (E ? '<button class="btn sm" data-ask="' + esc(lexQuery(E)) + '">Latin &amp; German</button>' : '') + '</div>';
+  const pop = $('#pop'); pop.innerHTML = h; pop.style.display = 'block';
+  const r = pop.getBoundingClientRect();
+  pop.style.left = Math.min(window.innerWidth - r.width - 10, Math.max(8, x - 20)) + 'px';
+  pop.style.top = (y + 18 + r.height > window.innerHeight ? y - r.height - 10 : y + 18) + 'px';
+}
+function wordAt(x, y) {
+  const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
+  if (!r || r.startContainer.nodeType !== 3) return null;
+  const s = r.startContainer.textContent, i = r.startOffset;
+  const isL = c => /[A-Za-zÄÖÜäöüßſ]/.test(c);
+  let a = i, b = i; while (a > 0 && isL(s[a - 1])) a--; while (b < s.length && isL(s[b])) b++;
+  if (b <= a) return null;
+  // the word before or after, for two-word Latin terms (ens rationis)
+  let c = b; while (c < s.length && s[c] === ' ') c++; let d = c; while (d < s.length && isL(s[d])) d++;
+  let e = a - 1; while (e > 0 && s[e] === ' ') e--; let f = e + 1; while (f > 0 && isL(s[f - 1])) f--;
+  const w = s.slice(a, b), next = s.slice(c, d), prev = s.slice(f, e + 1);
+  return { w, pair: lexFor(w + ' ' + next) ? w + ' ' + next : lexFor(prev + ' ' + w) ? prev + ' ' + w : null };
+}
+
+/* ═══ notebook ═══ */
+let NB = LS.get('notes', []);
+const saveNB = () => { LS.set('notes', NB); $('#nbn').textContent = NB.length ? '(' + NB.length + ')' : ''; };
+function addNote(p, quote, extra) {
+  NB.unshift(Object.assign({ id: Date.now() + '' + Math.random().toString(36).slice(2, 6), v: p.v, pg: p.pg, pdf: p.pdf, w: p.w, cite: citeFull(p), short: citeShort(p), quote: quote.replace(/\s+/g, ' ').trim().slice(0, 1500), note: '', tags: [], q: S.q, t: new Date().toISOString().slice(0, 10) }, extra || {}));
+  saveNB(); toast('Saved to your notebook');
+}
+function drawNotes() {
+  const tag = drawNotes.tag || '', f = (drawNotes.f || '').toLowerCase();
+  const tags = [...new Set(NB.flatMap(n => n.tags))].sort();
+  const L = NB.filter(n => (!tag || n.tags.includes(tag)) && (!f || (n.quote + ' ' + n.note + ' ' + n.cite).toLowerCase().includes(f)));
+  let h = '<h2>Notebook</h2><p class="muted small">Passages you saved, with your notes and tags. Kept in this browser on this Mac; download it to keep a copy or move it.</p>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><input id="nbf" placeholder="filter" value="' + esc(drawNotes.f || '') + '" style="border:1px solid var(--line);border-radius:6px;padding:4px 8px">' +
+    '<button class="btn sm" id="nbmd">Download as text (Markdown)</button><button class="btn sm" id="nbjson">Back up (JSON)</button><label class="btn sm" style="cursor:pointer">Restore…<input type="file" id="nbimp" accept=".json" hidden></label></div>' +
+    (tags.length ? '<div class="chips" style="margin-bottom:10px"><span class="chip ' + (!tag ? 'on' : '') + '" data-nbtag="">all</span>' + tags.map(t => '<span class="chip ' + (t === tag ? 'on' : '') + '" data-nbtag="' + esc(t) + '">' + esc(t) + ' <span class="muted">' + NB.filter(n => n.tags.includes(t)).length + '</span></span>').join('') + '</div>' : '');
+  if (!L.length) h += '<div class="empty">' + (NB.length ? 'Nothing matches.' : 'Nothing saved yet. Use ☆ on a result or in the reader, or select a passage and choose “Save quote”.') + '</div>';
+  h += L.map(n => '<div class="nb" data-nb="' + n.id + '"><div class="small"><b style="color:var(--acc);cursor:pointer" data-nbopen="' + n.id + '">' + esc(n.short) + '</b> <span class="muted">' + esc(n.cite) + ' · saved ' + n.t + (n.q ? ' · from the search <i>' + esc(n.q) + '</i>' : '') + '</span>' +
+    '<span style="float:right"><span class="lnk tiny" style="cursor:pointer" data-nbcopy="' + n.id + '">copy</span> · <span class="lnk tiny" style="cursor:pointer;color:var(--warn)" data-nbdel="' + n.id + '">delete</span></span></div>' +
+    '<div class="q">' + esc(n.quote) + '</div>' + (n.en ? '<div class="small" style="font-family:var(--serif);color:#2f4b2f">' + esc(n.en) + '</div>' : '') +
+    '<textarea placeholder="Your note…" data-nbnote="' + n.id + '">' + esc(n.note) + '</textarea>' +
+    '<div class="small">Tags: <input data-nbtags="' + n.id + '" value="' + esc(n.tags.join(', ')) + '" placeholder="e.g. freedom, essay 2" style="width:60%"></div></div>').join('');
+  $('#v-notes').innerHTML = h;
+}
+function nbMarkdown() {
+  return '# Kant notebook\n\n' + NB.map(n => '## ' + n.cite + '\n\n> ' + n.quote + '\n' + (n.en ? '\n*English (machine translation):* ' + n.en + '\n' : '') + (n.note ? '\n' + n.note + '\n' : '') + (n.tags.length ? '\nTags: ' + n.tags.join(', ') + '\n' : '')).join('\n');
+}
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+
+/* ═══ works ═══ */
+function drawWorks() {
+  let h = '<h2>The works in AA ' + VLABEL + '</h2><p class="muted small">Click a title to start reading; tick works to search only in them. Word counts are of the AA text.</p><table class="t"><tr><th></th><th>AA</th><th>Year</th><th>Work</th><th>Abbr.</th><th>Words</th></tr>';
+  WORKS.forEach((W, k) => h += '<tr><td><input type="checkbox" data-wk="' + k + '"' + (S.works.has(k) ? ' checked' : '') + '></td><td style="white-space:nowrap">' + W.vol + ':' + W.from + '–' + W.to + '</td><td>' + W.year + '</td><td><span class="lnk" style="cursor:pointer;color:var(--acc);font-family:var(--serif)" data-readwork="' + k + '">' + esc(W.title) + '</span><div class="tiny muted">' + esc(W.en) + '</div></td><td>' + esc(W.abbr) + '</td><td style="text-align:right">' + W.words.toLocaleString('en') + '</td></tr>');
+  $('#v-works').innerHTML = h + '</table>';
+}
+
+/* ═══ terms ═══ */
+function drawTerms() {
+  if (KT.length && drawTerms.src !== 'school') return drawKantTerms();
+  const f = (drawTerms.f || '').toLowerCase(), fld = drawTerms.field || '';
+  if (!LEX.length) { $('#v-terms').innerHTML = '<h2>Terms</h2><div class="empty">The Latin–German–English glossary is still being made (data/lexicon.js).</div>'; return; }
+  const fields = [...new Set(LEX.map(L => L.field).filter(Boolean))].sort();
+  const L = LEX.filter(L => (!fld || L.field === fld) && (!f || [L.la, ...(L.forms || []), ...(L.en || []), ...(L.de || []), ...(L.en_search || []), L.def || ''].join(' ').toLowerCase().includes(f)));
+  let h = termsSwitch() + '<h2>Terms: Latin, German, English</h2><p class="muted small">The Latin of the schools as Kant, Baumgarten and Meier use it, with the German Kant uses for it and the usual English. Search it in any of the three languages. ' + LEX.length.toLocaleString('en') + ' terms; made by machine from the texts, so check what matters.</p>' +
+    '<input id="termf" placeholder="impossible · Urtheil · conceptus" value="' + esc(drawTerms.f || '') + '" style="border:1px solid var(--line);border-radius:6px;padding:5px 9px;width:min(420px,100%)"> ' +
+    '<div class="chips" style="margin:8px 0 10px"><span class="chip ' + (!fld ? 'on' : '') + '" data-field="">all</span>' + fields.map(x => '<span class="chip ' + (x === fld ? 'on' : '') + '" data-field="' + esc(x) + '">' + esc(x) + '</span>').join('') + '</div>' +
+    '<div class="muted small" style="margin-bottom:6px">' + L.length + ' shown</div>';
+  h += L.slice(0, drawTerms.n || 120).map(lexCard).join('');
+  if (L.length > (drawTerms.n || 120)) h += '<button class="btn" id="termmore">Show more</button>';
+  $('#v-terms').innerHTML = h;
+}
+
+function termsSwitch() {
+  if (!KT.length) return '';
+  const on = drawTerms.src !== 'school';
+  return '<div class="chips" style="margin-bottom:8px"><span class="chip ' + (on ? 'on' : '') + '" data-tsrc="kant">Kant’s terminology (' + KT.length.toLocaleString('en') + ')</span><span class="chip ' + (!on ? 'on' : '') + '" data-tsrc="school">The school Latin (' + LEX.length.toLocaleString('en') + ')</span></div>';
+}
+const ktText = E => [E.de, ...(E.de_aa || []), ...(E.de_alt || []), ...(E.la || []), ...(E.la_forms || []), E.en, ...(E.en_alt || [])].join(' | ').toLowerCase();
+function drawKantTerms() {
+  const f = (drawTerms.f || '').toLowerCase().trim(), fld = drawTerms.field || '', let0 = drawTerms.letter || '';
+  const ff = fold(f);
+  const fields = [...new Set(KT.map(E => E.field).filter(Boolean))].sort();
+  const first = E => fold(E.de.replace(/^[^A-Za-zÄÖÜäöü]+/, '')).charAt(0).toUpperCase();
+  let L = KT.filter(E => (!fld || E.field === fld) && (!let0 || first(E) === let0));
+  if (f) L = L.filter(E => { const t = ktText(E); return t.includes(f) || ktKey(t).includes(ktKey(ff)) || (E.def || '').toLowerCase().includes(f); });
+  const letters = [...new Set(KT.map(first))].filter(c => /[A-Z]/.test(c)).sort();
+  let h = termsSwitch() + '<h2>Kant’s terminology: German, Latin, English</h2><p class="muted small">' + KT.length.toLocaleString('en') + ' terms of Kant’s own vocabulary, each with the German the Akademie-Ausgabe prints, the Latin it answers to, the usual English rendering and the other renderings translators use (“usual English rendering”: the English commonly used in modern translations, as recalled by machine; not taken from or endorsed by Cambridge University Press or the translators of the Cambridge Edition). Type in any of the three languages. A term searched in English finds its German and Latin in all their forms. Made by Claude from what it knows of Kant and the editions, not checked term by term: a way in, not an authority.</p>' +
+    '<input id="termf" placeholder="inner possibility · Anschauung · conceptus · Gemüt" value="' + esc(drawTerms.f || '') + '" style="border:1px solid var(--line);border-radius:6px;padding:5px 9px;width:min(420px,100%)"> ' +
+    '<div class="letters"><span class="' + (!let0 ? 'on' : '') + '" data-tletter="">all</span>' + letters.map(c => '<span class="' + (c === let0 ? 'on' : '') + '" data-tletter="' + c + '">' + c + '</span>').join('') + '</div>' +
+    '<div class="chips" style="margin:6px 0 10px"><span class="chip ' + (!fld ? 'on' : '') + '" data-field="">all fields</span>' + fields.map(x => '<span class="chip ' + (x === fld ? 'on' : '') + '" data-field="' + esc(x) + '">' + esc(x) + '</span>').join('') + '</div>' +
+    '<div class="muted small" style="margin-bottom:6px">' + L.length.toLocaleString('en') + ' shown</div>';
+  const N = drawTerms.n || 150;
+  h += L.slice(0, N).map(E => '<details class="ktrow"><summary><b>' + esc(E.de) + '</b>' + (E.la && E.la.length ? ' · <i>' + esc(E.la.slice(0, 2).join(', ')) + '</i>' : '') + ' · ' + esc(E.en) + (E.en_alt && E.en_alt.length ? ' <span class="muted small">(' + esc(E.en_alt.slice(0, 3).join('; ')) + ')</span>' : '') + ' <span class="tiny muted">' + ktPages(E).toLocaleString('en') + ' pp. · ' + esc(E.field || '') + '</span></summary>' + ktCard(E, true) + '</details>').join('');
+  if (L.length > N) h += '<button class="btn" id="termmore">Show more</button>';
+  $('#v-terms').innerHTML = h;
+}
+
+/* ═══ over time ═══ */
+function drawTrends() {
+  const q = drawTrends.q || 'Freiheit, Natur, Gott', terms = q.split(',').map(s => s.trim()).filter(Boolean).slice(0, 5);
+  const cols = ['#8b5e3c', '#3d5a2a', '#2f4a7a', '#7a2f5a', '#a07a20'];
+  let h = '<h2>Over time</h2><p class="muted small">How often Kant uses a word, work by work, in the order he published them (per 10,000 words of each work). Separate up to five searches by commas; each can use the full search syntax, and English.</p>' +
+    '<form id="trform" style="display:flex;gap:6px;margin-bottom:10px"><input id="trq" value="' + esc(q) + '" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 9px"><button class="btn pri">Draw</button></form>';
+  const order = WORKS.map((W, k) => k).filter(k => WORKS[k].words > 3000).sort((a, b) => WORKS[a].year - WORKS[b].year || a - b);
+  const series = terms.map(t => { const r = run(compile(t), { all: true }); const m = new Map(); r.forEach(x => { if (x.p.w >= 0) m.set(x.p.w, (m.get(x.p.w) || 0) + x.spans.length); }); return order.map(k => (m.get(k) || 0) / WORKS[k].words * 1e4); });
+  const W = 900, Hh = 260, L = 40, B = 110, mx = Math.max(0.1, ...series.flat()), dx = (W - L - 10) / Math.max(1, order.length - 1);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + (Hh + B) + '" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px">';
+  for (let g = 0; g <= 4; g++) { const y = Hh - g / 4 * (Hh - 20); s += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#eee"/><text x="4" y="' + (y + 4) + '">' + (mx * g / 4).toFixed(mx < 4 ? 1 : 0) + '</text>'; }
+  order.forEach((k, i) => { const x = L + i * dx; s += '<text transform="translate(' + (x + 3) + ' ' + (Hh + 6) + ') rotate(60)" style="cursor:pointer" data-readwork="' + k + '">' + esc(WORKS[k].abbr) + ' ' + WORKS[k].year + '</text>'; });
+  series.forEach((ser, j) => {
+    s += '<polyline fill="none" stroke="' + cols[j] + '" stroke-width="2" points="' + ser.map((v, i) => (L + i * dx) + ',' + (Hh - v / mx * (Hh - 20))).join(' ') + '"/>';
+    ser.forEach((v, i) => s += '<circle cx="' + (L + i * dx) + '" cy="' + (Hh - v / mx * (Hh - 20)) + '" r="3" fill="' + cols[j] + '"><title>' + esc(terms[j]) + ' · ' + esc(WORKS[order[i]].title) + ' (' + WORKS[order[i]].year + '): ' + v.toFixed(2) + ' per 10,000 words</title></circle>');
+  });
+  s += '</svg>';
+  h += '<div class="chips" style="margin-bottom:6px">' + terms.map((t, j) => '<span class="chip" style="border-color:' + cols[j] + '" data-ask="' + esc(t) + '"><b style="color:' + cols[j] + '">■</b> ' + esc(t) + '</span>').join('') + '</div>' + s;
+  h += '<p class="tiny muted">Works under 3,000 words are left out (too short for a rate). Hover a point for the number; click a chip to see the passages.</p>';
+  $('#v-trends').innerHTML = h;
+}
+
+/* ═══ help ═══ */
+function drawHelp() {
+  $('#v-help').innerHTML = '<h2>How to search</h2><ul>' +
+    '<li><code>Urtheil</code>: the word, in any spelling (Urtheil, Urteil). Switch off “Old spelling = new spelling” for the exact spelling.</li>' +
+    '<li><code>Urtheil*</code>: any ending (Urtheile, Urtheilskraft); <code>*vernunft</code>: any beginning; <code>/formali?ter/</code>: a regular expression, matched against each word as printed.</li>' +
+    '<li><code>Freiheit Causalität</code>: both words, at most ' + S.near + ' words apart (set under Options). <code>"Ding an sich"</code>: the words together, in order.</li>' +
+    '<li><code>Pflicht OR Schuldigkeit</code>: either. <code>Zweck -Natur</code>: pages with Zweck but without Natur.</li>' +
+    '<li><b>English</b>: <code>impossible</code> searches unmöglich, Unmöglichkeit and the Latin <i>impossibile</i>, <i>nihil negativum</i>… A word that is also German or Latin (<i>a</i>, <i>in</i>, <i>idea</i>) is searched as printed, with an offer to read it as English. You can leave out any of the forms an English word was given.</li>' +
+    '<li><b>Search by meaning</b> (the button above the results): for an idea rather than a word, such as <code>mathematical certainty</code>. Claude, on this Mac, writes the German and Latin ways Kant speaks of it (the term, its synonyms, the words that come together when he is on the topic), and every page is ranked by how many of them it has. <b>Have Claude read the top 30</b> then says which pages really speak of it, also without the word, in a line each. A search that finds nothing as typed is searched by meaning at once. Made by machine: a way in, to be read.</li>' +
+    '<li><b>Kant’s terms</b>: an English term such as <code>inner possibility</code> or <code>power of choice</code> searches its German and Latin in all their forms (innere, inneren, innern Möglichkeit; <i>possibilitas interna</i>), and a card shows the term in the three languages, what it means for Kant and where he treats it. In the English translations it also finds the other renderings (inner, internal, intrinsic possibility). The <b>Terms</b> tab has the whole index, A to Z and by field.</li>' +
+    '<li><b>In context</b> (the bar above the results): keep only the hits that come with another word or idea nearby, for example <code>Möglichkeit</code> in context <code>Gott</code> within 25 words; any search works there, English too. <b>Keyword in context</b> shows each hit as a line with the words before and after it, sortable by the word before or after, to see how Kant uses a term.</li>' +
+    '<li><code>AA 5:30</code>, <code>5:30</code>: open that page. <code>B 75</code>, <code>A 51</code>, <code>A 51/B 75</code>: the page of the Critique with that page of the first (A) or second (B) edition; the reader, results and citations show each Critique page’s A and B pages (matched by machine from the Logic Portal’s texts of both editions: within a page or so).</li></ul>' +
+    '<h2>Reading</h2><ul><li>Click any word for its English and, for Latin terms, the term’s definition and its German and English.</li><li>Every page shows its <b>English</b> above the German (the <b>English</b> button hides or shows it): a published public-domain translation cut to the AA page where there is one, a machine translation elsewhere. Tick <b>Search the English translations</b> to search the English instead of the German.</li><li>Select a passage to translate it afresh (Guyer–Wood or Kemp Smith principles), save it to your notebook, search it or copy its citation.</li>' +
+    '<li><b>Scan</b> opens the printed page. <b>Clean text</b> (vols 5 and 9) shows the error-free edition text where there is one.</li><li><span class="kbd">[</span> <span class="kbd">]</span> turn pages, <span class="kbd">j</span> <span class="kbd">k</span> go through the hits, <span class="kbd">/</span> to search, <span class="kbd">Esc</span> closes a popup.</li></ul>' +
+    '<h2>What the texts are</h2><p><b>Beyond AA I–IX</b> (on this Mac only): AA 24, the logic lectures, from the Akademie scan, with the Kant Lab Logic Portal’s transcriptions as their clean text and its English; AA 16–18 and 29 as the Logic Portal has them (Meier’s Auszug and the Reflexionen zur Logik; Baumgarten’s Metaphysica and the Reflexionen zur Metaphysik; Metaphysik Mrongovius, K3, Logik Mrongovius), each passage at the AA page it begins on, with Jesus La Paz’s machine translation, and no scan yet. The year of a volume of notes is a middle date: the Reflexionen span 1752–1800.</p><p>Kant’s gesammelte Schriften, Akademie-Ausgabe, vols. I–IX (1902–1923; public domain), from the Internet Archive scans. Vols 3, 4 and 6–8: the scans’ own text (very few errors). Vols 1, 2, 5 and 9 were read again with a Fraktur-trained OCR model (about 97–99% of words right). Clean companion texts: <i>Kritik der praktischen Vernunft</i>, <i>Kritik der Urtheilskraft</i> and <i>Über Pädagogik</i> from the Deutsches Textarchiv (CC BY-SA 4.0), the Jäsche <i>Logik</i> from the Kant Lab transcription. Page numbers are the AA’s, read from the printed pages. The KrV is cited by AA page here (A/B numbers are not in this text). Running heads and line numbers belong to the scan text.</p>' +
+    '<p><b>The English of each page.</b> Published translations, all public domain: Meiklejohn (Critique of Pure Reason, 1855; for the first edition only where its text is the second edition’s), Carus (Prolegomena), Abbott (Groundwork, Critique of Practical Reason, Doctrine of Virtue preface and introduction), Bernard (Critique of Judgement), Hastie (Perpetual Peace), Richardson (Counterfeiting of Books) and others named on each page. They were cut to the AA pages by machine; “page break estimated” marks pages where the cut could not be found exactly. Their wording is a century or two old and their terms are not today’s. Every other page has a machine translation after Guyer–Wood’s principles.</p><p><b>Made by machine, check what matters:</b> the English glosses, the Latin–German–English terms and the translations. The translations follow the published principles of Guyer and Wood and of Kemp Smith; they are not those translators’ work, and Cambridge’s and Kemp Smith’s texts are not used or included.</p>' +
+    '<p class="small muted">Live translation and the features that ask Claude are available only in the local app, not in this read-only online copy.</p>';
+}
+
+/* ═══ tabs, toast, selection ═══ */
+document.addEventListener('submit', e => { if (e.target && e.target.id === 'cmpform') { e.preventDefault(); S.cmpq = $('#cmpq').value.trim(); drawCompare(); } });
+function showTab(t) {
+  if (S.par) { S.par = false; $('#main').classList.remove('parread'); }
+  S.tab = t; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
+  if (t === 'compare') drawCompare(); if (t === 'works') drawWorks(); if (t === 'terms') drawTerms(); if (t === 'trends') drawTrends(); if (t === 'notes') drawNotes(); if (t === 'help') drawHelp();
+  toHash();
+}
+function toast(s) { const t = $('#toast'); t.textContent = s; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 1800); }
+function copy(s) { navigator.clipboard ? navigator.clipboard.writeText(s).then(() => toast('Copied'), () => prompt('Copy:', s)) : prompt('Copy:', s); }
+function selInReader() { const s = getSelection(); if (!s || s.isCollapsed) return ''; const r = s.getRangeAt(0); return $('#rbody') && $('#rbody').contains(r.commonAncestorContainer) ? s.toString().trim() : ''; }
+function goHit(k) {
+  if (!S.flat.length) return; k = Math.max(0, Math.min(S.flat.length - 1, k)); S.cur = k;
+  if (k >= S.shown) { S.shown = k + 100; $('#hitlist').innerHTML = hitRows(0, S.shown); }
+  $$('.hit.cur, .kwic tr.cur').forEach(e => e.classList.remove('cur')); const el = document.querySelector('[data-hit="' + k + '"]'); if (el) { el.classList.add('cur'); el.scrollIntoView({ block: 'nearest' }); }
+  const x = S.flat[k]; openPage(x.h.p, x.h.spans);
+  const ms = $$('#rbody mark'); ms.forEach(m => m.classList.remove('cur')); const m = ms[x.j]; if (m) { m.classList.add('cur'); m.scrollIntoView({ block: 'center' }); }
+}
+
+/* ═══ events ═══ */
+document.addEventListener('click', e => {
+  const t = e.target, d = k => t.closest('[data-' + k + ']')?.dataset[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
+  if (!t.closest('#pop') && !t.closest('#rbody')) $('#pop').style.display = 'none';
+  let v;
+  if ((v = d('ask')) != null) { $('#q').value = v; $('#pop').style.display = 'none'; S.ctx = ''; if (d('askmode') === 'term') { S.ens = false; $('#ens').checked = false; S.english = true; $('#english').checked = true; TOKC.clear(); } return doSearch(); }
+  if ((v = d('ensq')) != null) { $('#q').value = v; S.ens = true; $('#ens').checked = true; TOKC.clear(); return doSearch(); }
+  if ((v = d('copen')) != null) { const q = P[+v]; if (q) openPage(q); return; }
+  if ((v = d('sim')) != null) { const b = $('#simbox'); if (b) { b.innerHTML = '<span class="muted small">Comparing…</span>'; setTimeout(() => { b.innerHTML = simHtml(P[+v]); }, 20); } return; }
+  if ((v = d('cmp')) != null) { S.cmpq = v; drawCompare(); return; }
+  if ((v = d('cmpall')) != null) { S.vols = new Set(v === 'Kant' ? KVOLS : PRED.filter(c => c.author === v).map(c => c.v)); S.q = S.cmpq != null ? S.cmpq : S.q; $('#q').value = S.q; drawVols(); showTab('search'); return doSearch(); }
+  if ((v = d('goto')) != null) { const [gv, gp] = v.split(':').map(Number); const p = pageOf(gv, gp); if (p) openPage(p); else toast('AA ' + v + ' is not in the searcher'); return; }
+  if ((v = d('view')) != null) { S.view = v; S.shown = 200; return doSearch(); }
+  if (t.id === 'ctxclear') { S.ctx = ''; return doSearch(); }
+  if ((v = d('tsrc')) != null) { drawTerms.src = v; drawTerms.field = ''; drawTerms.letter = ''; drawTerms.n = 0; return drawTerms(); }
+  if ((v = d('tletter')) != null) { drawTerms.letter = v; drawTerms.n = 0; return drawTerms(); }
+  if ((v = d('narrow')) != null) { $('#q').value = (S.q ? S.q + ' ' : '') + v; $('#pop').style.display = 'none'; return doSearch(); }
+  if ((v = d('tab'))) return showTab(v);
+  if ((v = d('auth'))) { const vs = PRED.filter(c => c.author === v).map(c => c.v), on = vs.every(x => S.vols.has(x)); vs.forEach(x => on ? S.vols.delete(x) : S.vols.add(x)); drawVols(); return S.q ? doSearch() : null; }
+  if ((v = d('vol'))) { if (v === 'all') S.vols = new Set(VOLS); else if (v === 'kant') S.vols = new Set(KVOLS); else if (v === 'pred') S.vols = new Set(PRED.map(c => c.v)); else { v = +v; if (e.altKey || e.metaKey) S.vols = new Set([v]); else S.vols.has(v) ? S.vols.delete(v) : S.vols.add(v); } drawVols(); return S.q ? doSearch() : toHash(); }
+  if (t.id === 'wopen') { $('#wlist').hidden = !$('#wlist').hidden; return; }
+  if (t.id === 'wclear') { S.works.clear(); drawWorkList(); return S.q ? doSearch() : toHash(); }
+  if ((v = d('wv'))) { const ks = WORKS.map((W, k) => k).filter(k => WORKS[k].vol === +v); const all = ks.every(k => S.works.has(k)); ks.forEach(k => all ? S.works.delete(k) : S.works.add(k)); drawWorkList(); return S.q && doSearch(); }
+  if ((v = d('onlywork')) != null) { S.works = new Set([+v].filter(k => k >= 0)); drawWorkList(); return doSearch(); }
+  if ((v = d('enx'))) { const set = d('rel') === '1' ? S.enOn : S.enOff; set.has(v) ? set.delete(v) : set.add(v); return doSearch(); }
+  if ((v = d('enforce'))) { S.enForce.add(v); return doSearch(); }
+  if ((v = d('savehit')) != null) { e.stopPropagation(); const x = S.flat[+v]; const s = textOf(x.h.p); addNote(x.h.p, s.slice(Math.max(0, x.sp[0] - 200), x.sp[1] + 200)); return; }
+  if ((v = d('hit')) != null) return goHit(+v);
+  if ((v = d('mterm')) != null) { M.off.has(+v) ? M.off.delete(+v) : M.off.add(+v); return drawMeaning(); }
+  if ((v = d('meaning')) != null) { $('#q').value = v; return meaningSearch(v); }
+  if (t.id === 'mgo') return meaningSearch(S.q);
+  if (t.id === 'mjudge') return meaningJudge(t);
+  if (t.id === 'mback') { $('#q').value = S.q; return doSearch(); }
+  if (t.id === 'more') { S.shown += 300; $('#hitlist').innerHTML = hitRows(0, S.shown); return; }
+  if (t.id === 'widen') { S.works.clear(); S.vols = new Set(VOLS); S.y0 = 1747; S.y1 = 1803; syncControls(); return doSearch(); }
+  if (t.id === 'saveall') { S.flat.slice(0, 500).forEach(x => { const s = textOf(x.h.p); NB.push({ id: Date.now() + '' + Math.random().toString(36).slice(2, 6), v: x.h.p.v, pg: x.h.p.pg, pdf: x.h.p.pdf, w: x.h.p.w, cite: citeFull(x.h.p), short: citeShort(x.h.p), quote: s.slice(Math.max(0, x.sp[0] - 200), x.sp[1] + 200).replace(/\s+/g, ' '), note: '', tags: [S.q.slice(0, 40)], q: S.q, t: new Date().toISOString().slice(0, 10) }); }); saveNB(); return toast('Saved ' + Math.min(500, S.flat.length) + ' passages, tagged “' + S.q.slice(0, 40) + '”'); }
+  if (t.id === 'exportcsv') return download('kant-search-' + S.q.replace(/[^\p{L}\d]+/gu, '-').slice(0, 40) + '.csv', csvOut(), 'text/csv');
+  if ((v = d('fl')) != null) { const h = S.hits.find(x => x.p.i === +v); return openPage(P[+v], h ? h.spans : []); }
+  if (t.id === 'export') return download('kant-search.txt', 'Search: ' + S.q + '\n\n' + S.flat.map(x => citeFull(x.h.p) + '\n' + textOf(x.h.p).slice(Math.max(0, x.sp[0] - 250), x.sp[1] + 250).replace(/\s+/g, ' ') + '\n').join('\n'));
+  if ((v = d('readwork')) != null) { const W = WORKS[+v]; const p = P[W.first] || pageOf(W.vol, W.from); if (p) openPage(p); return; }
+  if ((v = d('wk')) != null && t.type === 'checkbox') { const k = +v; t.checked ? S.works.add(k) : S.works.delete(k); drawWorkList(); if (S.tab === 'works') drawWorks(); return S.q && S.tab === 'search' ? doSearch() : toHash(); }
+  // reader tools
+  if ((v = d('r'))) {
+    const p = curPage(); if (!p) return;
+    if (v === 'prev') return turn(-1); if (v === 'next') return turn(1);
+    if (v === 'close') { $('#main').classList.remove('reading'); if (S.par) { S.par = false; $('#main').classList.remove('parread'); openPage(p); } return; }
+    if (v === 'par') { S.par = !S.par; $('#main').classList.toggle('parread', S.par); return openPage(p); }
+    if (v === 'showen') { S.showEn = !S.showEn; localStorage.setItem('kc-showEn', S.showEn ? '1' : '0'); return openPage(p); }
+    if (v === 'clean') { S.clean = !S.clean; $('#clean').checked = S.clean; TOKC.clear(); openPage(p); return S.q && doSearch(); }
+    if (v === 'rawocr') { S.rawOcr = !S.rawOcr; return openPage(p); }
+    if (v === 'cite') return copy(citeFull(p));
+    if (v === 'save') { const sel = selInReader(); return addNote(p, sel || textOf(p).slice(0, 600)); }
+    if (v === 'tr') { const sel = selInReader(); return translate((sel || deOf(p)).trim(), t.closest('[data-style]').dataset.style, citeFull(p) + (sel ? ' (selection)' : '')); }
+  }
+  // notebook
+  if ((v = d('nbtag')) != null) { drawNotes.tag = v; return drawNotes(); }
+  if ((v = d('nbdel'))) { if (confirm('Delete this note?')) { NB = NB.filter(n => n.id !== v); saveNB(); drawNotes(); } return; }
+  if ((v = d('nbcopy'))) { const n = NB.find(n => n.id === v); return copy('“' + n.quote + '” (' + n.cite + ')' + (n.note ? '\n' + n.note : '')); }
+  if ((v = d('nbopen'))) { const n = NB.find(n => n.id === v); const p = P.find(q => q.v === n.v && q.pdf === n.pdf); if (p) openPage(p); return; }
+  if (t.id === 'nbmd') return download('kant-notebook.md', nbMarkdown(), 'text/markdown');
+  if (t.id === 'nbjson') return download('kant-notebook.json', JSON.stringify(NB, null, 1), 'application/json');
+  if ((v = d('field')) != null) { drawTerms.field = v; drawTerms.n = 0; return drawTerms(); }
+  if (t.id === 'termmore') { drawTerms.n = (drawTerms.n || 150) + 300; return drawTerms(); }
+  if (t.id === 'sidebtn') { $('#side').classList.toggle('show'); return; }
+  if ((v = d('a')) && t.closest('#seltool')) {
+    const p = curPage(), sel = seltool.text; $('#seltool').style.display = 'none'; if (!p || !sel) return;
+    if (v === 'tr') return translate(sel, 'guyer', citeFull(p) + ' (selection)');
+    if (v === 'save') return addNote(p, sel);
+    if (v === 'search') { $('#q').value = sel.split(/\s+/).length > 1 ? '"' + sel.split(/\s+/).slice(0, 8).join(' ') + '"' : sel; return doSearch(); }
+    if (v === 'cite') return copy('“' + sel.replace(/\s+/g, ' ') + '” (' + citeFull(p) + ')');
+  }
+});
+const seltool = { text: '' };
+document.addEventListener('mouseup', e => {
+  setTimeout(() => {
+    const s = selInReader(), st = $('#seltool');
+    if (s && s.length > 2 && /\s/.test(s)) {
+      seltool.text = s; const r = getSelection().getRangeAt(0).getBoundingClientRect();
+      st.style.display = 'flex'; st.style.left = Math.max(8, Math.min(window.innerWidth - 360, r.left)) + 'px'; st.style.top = Math.max(60, r.top - 40) + 'px'; $('#pop').style.display = 'none';
+    } else if (!e.target.closest('#seltool')) {
+      st.style.display = 'none';
+      if (!s && e.target.closest('#rbody') && !e.target.closest('a')) { const w = wordAt(e.clientX, e.clientY); if (w && w.w.length > 1) showPop(w.w, e.clientX, e.clientY, w.pair); }
+    }
+  }, 0);
+});
+document.addEventListener('input', e => {
+  const t = e.target, id = t.dataset;
+  if (id.nbnote) { const n = NB.find(n => n.id === id.nbnote); n.note = t.value; saveNB(); }
+  if (id.nbtags) { const n = NB.find(n => n.id === id.nbtags); n.tags = t.value.split(',').map(s => s.trim()).filter(Boolean); saveNB(); }
+  if (t.id === 'nbf') { drawNotes.f = t.value; const pos = t.selectionStart; drawNotes(); const f = $('#nbf'); f.focus(); f.setSelectionRange(pos, pos); }
+  if (t.id === 'termf') { drawTerms.f = t.value; drawTerms.n = 120; const pos = t.selectionStart; drawTerms(); const f = $('#termf'); f.focus(); f.setSelectionRange(pos, pos); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'nbimp') { const f = t.files[0]; if (!f) return; f.text().then(s => { try { const a = JSON.parse(s); const have = new Set(NB.map(n => n.id)); a.forEach(n => { if (!have.has(n.id)) NB.push(n); }); saveNB(); drawNotes(); toast('Restored ' + a.length + ' notes'); } catch (err) { alert('That file is not a notebook backup.'); } }); return; }
+  if (t.id === 'nbtags' || t.dataset.nbtags) { if (S.tab === 'notes') drawNotes(); return; }
+  const opt = { loose: 'loose', english: 'english', ens: 'ens', clean: 'clean', appar: 'appar' };
+  if (opt[t.id]) { S[opt[t.id]] = t.checked; TOKC.clear(); return S.q ? doSearch() : toHash(); }
+  if (t.id === 'near') { S.near = Math.max(0, +t.value || 0); return S.q && doSearch(); }
+  if (t.id === 'sort') { S.sort = t.value; return S.q && doSearch(); }
+  if (t.id === 'kwsort') { S.kwsort = t.value; return S.q && doSearch(); }
+  if (t.id === 'cw') { S.cw = +t.value; if (S.ctx) return doSearch(); return; }
+  if (t.id === 'y0' || t.id === 'y1') { S.y0 = +$('#y0').value || 1747; S.y1 = +$('#y1').value || 1803; return S.q && doSearch(); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'qform' && $('#q').value.trim() !== S.q) S.ctx = '';
+  if (e.target.id === 'qform') return doSearch();
+  if (e.target.id === 'ctxform') { S.ctx = $('#ctxq').value.trim(); S.cw = +$('#cw').value; return doSearch(); }
+  if (e.target.id === 'trform') { drawTrends.q = $('#trq').value; return drawTrends(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'goto' && e.key === 'Enter') { const ab = pageOfAB(e.target.value); if (ab) return openPage(ab); const m = e.target.value.match(/(\d{1,2})\s*[:,.]\s*(\d+)/); const p = m && pageOf(+m[1], +m[2]); if (p) openPage(p); else toast('No such page'); return; }
+  if (e.key === 'Escape') { $('#pop').style.display = 'none'; $('#seltool').style.display = 'none'; if (S.par && !e.target.closest('input,textarea,[contenteditable]')) { S.par = false; $('#main').classList.remove('parread'); const p = curPage(); if (p) openPage(p); } return; }
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  if (e.key === 'j') goHit(S.cur + 1); if (e.key === 'k') goHit(S.cur - 1);
+  if (e.key === ']') turn(1); if (e.key === '[') turn(-1);
+});
+window.addEventListener('hashchange', () => { const before = S.q; fromHash(); syncControls(); if (S.q !== before) doSearch(); });
+
+/* ═══ start ═══ */
+// if anything at start-up fails, say so on the loading screen instead of loading forever
+window.addEventListener('error', e => { const m = $('#loadmsg'); if (m && $('#loading')) m.innerHTML = '<b style="color:#b00">Could not start:</b> ' + esc(e.message) + ' (' + esc(String(e.filename || '').split('/').pop()) + ':' + e.lineno + '). Reload with ⌘⇧R; if it stays, tell Claude this line.'; });
+// start once every script on the page has run (the add-on modules wrap start), not on a timer that can beat them
+document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+  $('#loadmsg').textContent = 'Indexing ' + P.length.toLocaleString('en') + ' pages…';
+  setTimeout(() => window.start(), 20);
+}, 10));
+function start() {
+  IDX.aa = buildIndex('aa'); buildEnglish(); buildTerms();
+  $('#vlabel').textContent = VLABEL;
+  fromHash(); syncControls(); drawRecent(); saveNB();
+  $('#welcome') && ($('#welcome').outerHTML = welcome());
+  if (S.q) S.meaning ? meaningSearch(S.q) : doSearch(); else $('#results').innerHTML = welcome();
+  if (S.tab !== 'search') showTab(S.tab);
+  if (S.at) { const p = S.at.pg != null ? pageOf(S.at.v, S.at.pg) : P.find(q => q.v === S.at.v && q.pdf === S.at.pdf); if (p) openPage(p); else if (isPred(S.at.v)) KPRED.at = S.at; }
+  $('#loading').remove();
+  loadPred();
+}
+
+/* ═══ the predecessors, loaded once the page is open ═══
+   They are more than half the pages, so Kant's volumes open first and then each predecessor's text and English
+   are fetched and indexed one volume at a time, in the order of data/pred.js (so a page's number in P is the same
+   on every load), with a pause between volumes in which the page stays usable. Until they are all in, a search or
+   a Compare that includes them says so and is run again when they are; a link to a predecessor's page opens
+   when its volume is in. window.KPRED.whenReady() for the add-on modules. */
+const KPRED = window.KPRED = { done: 0, total: PRED.length, ready: !PRED.length, at: null, wait: [],
+  whenReady() { return this.ready ? Promise.resolve() : new Promise(r => this.wait.push(r)); },
+  pending() { return !this.ready && PRED.some(c => S.vols.has(c.v)); },
+  note() { return this.pending() ? '<div class="tiny muted" id="predwait" style="margin:0 0 8px">The predecessors are still loading (' + this.done + ' of ' + this.total + ' volumes): this will be done again with all of them in a moment.</div>' : ''; } };
+function loadScript(src) { return new Promise(res => { const e = document.createElement('script'); e.src = src; e.onload = e.onerror = () => { e.remove(); res(); }; document.head.appendChild(e); }); }
+async function loadPred() {
+  if (!PRED.length) return;
+  const V = '?v=' + (window.KC_PRED_V || 1), fetchVol = c => Promise.all([loadScript('data/pred/p' + c.v + '.js' + V), loadScript('data/en/p' + c.v + '.js' + V)]);
+  const line = () => { const e = $('#predload'); if (e) e.textContent = KPRED.ready ? '' : 'Loading the predecessors: ' + KPRED.done + ' of ' + KPRED.total + ' volumes…'; };
+  if (!$('#predload')) $('#vols').insertAdjacentHTML('afterend', '<div id="predload" class="tiny muted" style="margin-top:4px"></div>');
+  line();
+  let next = fetchVol(PRED[0]);
+  for (let k = 0; k < PRED.length; k++) {
+    await next; if (k + 1 < PRED.length) next = fetchVol(PRED[k + 1]);    // the next volume downloads while this one is indexed
+    const v = PRED[k].v, from = P.length;
+    addVol(v); delete AAV[v]; if (window.AAEN) delete AAEN[v];
+    for (const l of ['aa', 'clean', 'en']) if (IDX[l]) buildIndex(l, from, IDX[l]);
+    KPRED.done++; line();
+    if (KPRED.at && KPRED.at.v === v) { const a = KPRED.at, p = a.pg != null ? pageOf(a.v, a.pg) : P.find(q => q.v === a.v && q.pdf === a.pdf); KPRED.at = null; if (p && S.at && S.at.v === v) openPage(p); }
+    await new Promise(r => setTimeout(r, 0));
+  }
+  ENDF = null; KPRED.ready = true; line(); $('#predload') && $('#predload').remove();
+  KPRED.wait.splice(0).forEach(r => r());
+  document.dispatchEvent(new Event('pred-loaded'));
+  if (KPRED.rerun === 'search' && S.tab === 'search' && S.q && !S.meaning) window.doSearch();
+  else if (KPRED.rerun === 'search' && S.meaning) { const e = $('#predwait'); if (e) e.textContent = 'The predecessors are in now: search again to include them.'; }
+  if (KPRED.rerun === 'compare' && S.tab === 'compare') window.drawCompare();
+  KPRED.rerun = null;
+}
+// a search or a Compare run before the predecessors are in says so, and is run again when they are
+{ const _ds = window.doSearch; window.doSearch = function (push) { const r = _ds.apply(this, arguments); if (KPRED.pending() && S.q) { KPRED.rerun = 'search'; const R = $('#results'); if (R && S.hits && !R.querySelector('#predwait')) R.insertAdjacentHTML('afterbegin', KPRED.note()); } return r; };
+  const _dc = window.drawCompare; window.drawCompare = function () { const r = _dc.apply(this, arguments); if (!KPRED.ready && (S.cmpq != null ? S.cmpq : S.q)) { KPRED.rerun = 'compare'; const e = $('#v-compare'); if (e && !e.querySelector('#predwait')) e.insertAdjacentHTML('afterbegin', '<div class="tiny muted" id="predwait" style="margin:0 0 8px">The predecessors are still loading (' + KPRED.done + ' of ' + KPRED.total + ' volumes): this will be done again with all of them in a moment.</div>'); } return r; }; }
+</script>
+<script src="data/dating.js?v=1" onerror="void 0"></script>
+<script src="desk.js?v=20"></script>
+<script src="timeline.js?v=7"></script>
+<script src="defs-terms.js?v=5"></script>
+<script src="data/forms.js?v=3" onerror="void 0"></script>
+<script src="data/forms-more.js?v=2" onerror="void 0"></script>
+<script src="forms.js?v=3"></script>
+<script src="data/refs.js?v=3" onerror="void 0"></script>
+<script src="refsearch.js?v=5"></script>
+<script src="data/scholar.js?v=3" onerror="void 0"></script>
+<script src="evidence.js?v=1"></script>
+<script src="workshop.js?v=6"></script>
+<script src="quotes.js?v=3"></script>
+<script src="data/parallels.js?v=1" onerror="void 0"></script>
+<script src="parallels.js?v=1"></script>
+<script src="diagrams.js?v=9"></script>
+<div id="pubnote">Read-only online copy · public-domain texts; editors’ introductions and notes from modern editions are not reproduced · live translation is available only in the local app · <a href="notice.html" target="_blank">sources &amp; licences</a> · <a href="https://github.com/yizu6201/kant-works-reader/issues" target="_blank" rel="noopener">report a problem</a></div>
+</body>
+</html>
